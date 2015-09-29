@@ -1,0 +1,24 @@
+* Create an issue for this release so you have something to commit to as you do the following tasks.
+* On a fork:
+    * Create a release branch of `natcap/invest` with the name `release/<version>`, branching off of `develop`.  Use the release branch for cleaning up the release.
+    * If necessary, update invest_natcap/__init__.py to indicate the required version of PyGeoprocessing.  Also update this in `requirements.txt`.
+    * Verify `HISTORY.rst` is up-to-date with the latest changes.  Compare this against the features merged into develop since the last release.
+    * Tag the invest repository on the `release/<version>` branch when ready for a pre-release (alpha, beta, rc).
+    * Trigger a build on [builds.naturalcapitalproject.org](http://builds.naturalcapitalproject.org) for the tag.
+    * Have one other engineer test the release.
+    * Continue work on the release branch as needed, committing against the release issue.
+
+
+* When ready to do a full release:
+    * Merge the release branch into master
+    * Tag the master branch with the full release version.
+    * Merge master into develop
+    * Make a Pull Request from your fork from `(fork):develop -> (natcap/invest):develop`.  This will capture all changes from the `release`, `master`, and `develop` branches that happened on your fork.
+
+
+* Post-release:
+    * Upload `natcap.invest` sdist and wheels to PyPI
+    * Upload the InVEST Windows installer and documentation to `dataportal/invest-releases`
+    * Update the installer download link on the download page of the natcap website.
+    * Email `natcap-staff (natcap-staff@lists.stanford.edu)` with the news and post to forum.
+    * Go over any relevant changes with the Communications Team (currently Victoria)
