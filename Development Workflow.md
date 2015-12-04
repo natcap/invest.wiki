@@ -24,7 +24,7 @@
 - Close branch with changes
 - Close related, outstanding issues
 
-### Release
+### Release (see [here](https://bitbucket.org/natcap/invest/wiki/Release%20Checklist) for a detailed release checklist for InVEST)
 
 - [Setup](http://pythonhosted.org//setuptools/setuptools.html#development-mode) development [environment](https://virtualenv.readthedocs.org/en/latest/)
 - Run all tests
