@@ -1,5 +1,6 @@
 ## Python Development & Distribution
 
+- wheel: a fully-documented built-package format, compress with zip
 - setuptools: facilitates project packaging & distribution
 - virtualenv: creates isolated python environments
 - nose: facilitates unittesting
@@ -30,6 +31,7 @@
 - poster (recreation): library to facilitate streaming POST requests and transfer of large files
 - pyamg (marine water quality): library of algebraic multi-grid solvers
 - pyyaml (natcap.versioner): package for reading and writing YAML
+- paramiko: python interface to ssh
 
 ## NatCap Libraries
 
