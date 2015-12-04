@@ -1,36 +1,36 @@
 ## Python Development & Distribution
 
-- setuptools
-- virtualenv
-- nose
-- coverage
-- pip
-- six
+- setuptools: facilitates project packaging & distribution
+- virtualenv: creates isolated python environments
+- nose: facilitates unittesting
+- coverage: tracks where code is and is not tested
+- pip: package installer
+- six: python 2 and 3 compatibility library
 
 ## Core Numerical Computing & Visualization
 
-- numpy
-- scipy
-- matplotlib
+- numpy: array processing package
+- scipy: numerical integration & optimization routines
+- matplotlib: 2d graphics package
 
 ## Geospatial Data & Operations
 
-- GDAL
-- H5Py
-- shapely
+- GDAL: python bindings to C++ library for manipulating and analyzing geospatial raster and vector data
+- H5Py: read and write HDF5 files in python
+- shapely: package to manipulate and analyze geometric objects in the cartesian plane
 
 ## GUI
 
-- PyQt4
+- PyQt4: python bindings to C++ Qt cross-platform GUI Toolkit
 
 ## Miscellaneous
 
-- Pyro4 (iui / user-logging)
-- poster (recreation)
-- pyamg (marine water quality)
-- pyyaml (natcap.versioner)
+- Pyro4 (iui / user-logging): library to facilitate communication of python applications over a network
+- poster (recreation): library to facilitate streaming POST requests and transfer of large files
+- pyamg (marine water quality): library of algebraic multi-grid solvers
+- pyyaml (natcap.versioner): package for reading and writing YAML
 
 ## NatCap Libraries
 
-- natcap.versioner
-- pygeoprocessing
+- natcap.versioner: versioning for natcap projects
+- pygeoprocessing: raster, vector, and hydrological operations for GIS processing
