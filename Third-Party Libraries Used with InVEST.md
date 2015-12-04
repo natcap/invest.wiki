@@ -1,6 +1,4 @@
-# Libraries
-
-Python Development & Distribution
+## Python Development & Distribution
 
 - setuptools
 - virtualenv
@@ -9,30 +7,30 @@ Python Development & Distribution
 - pip
 - six
 
-Core Numerical Computing & Visualization
+## Core Numerical Computing & Visualization
 
 - numpy
 - scipy
 - matplotlib
 
-Geospatial Data & Operations
+## Geospatial Data & Operations
 
 - GDAL
 - H5Py
 - shapely
 
-GUI
+## GUI
 
 - PyQt4
 
-Miscellaneous
+## Miscellaneous
 
 - Pyro4 (iui / user-logging)
 - poster (recreation)
 - pyamg (marine water quality)
 - pyyaml (natcap.versioner)
 
-NatCap Libraries
+## NatCap Libraries
 
 - natcap.versioner
 - pygeoprocessing
