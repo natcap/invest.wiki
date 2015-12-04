@@ -6,6 +6,7 @@
 - coverage: tracks where code is and is not tested
 - pip: package installer
 - six: python 2 and 3 compatibility library
+- pyinstaller: bundles python application and dependencies into single package
 
 ## Core Numerical Computing & Visualization
 
