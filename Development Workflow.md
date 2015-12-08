@@ -5,7 +5,7 @@
 - Create and discuss issue
 - Assign issue to person or group
 - Fork repository or update forked repository
-- Create new branch
+- Create new branch on forked repository
 - [Setup](http://pythonhosted.org//setuptools/setuptools.html#development-mode) development [environment](https://virtualenv.readthedocs.org/en/latest/)
 - Write unit tests
 - Implement feature / enhancement / bug-fix
@@ -20,7 +20,7 @@
 
 - Merge develop branch into branch with changes, resolve conflicts
 - Verify correctness with tests
-- Merge new branch into develop branch
+- Merge new branch into develop branch within original repository
 - Close branch with changes
 - Close related, outstanding issues
 
