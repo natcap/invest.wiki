@@ -1,14 +1,17 @@
 * Create an issue for this release so you have something to commit to as you do the following tasks.
 * On a fork:
     * Create a release branch of `natcap/invest` with the name `release/<version>`, branching off of `develop`.  Use the release branch for cleaning up the release.
-    * If necessary, update `invest_natcap/__init__.py` to indicate the required version of PyGeoprocessing.  Also update this in `requirements.txt`.
-    * Verify `HISTORY.rst` is up-to-date with the latest changes.  Compare this against the features merged into develop since the last release.
-    * Check the static API docs for correctness.
-    * Verify the requirements are correct in `README_PYTHON.rst`.
-    * Tag the invest repository on the `release/<version>` branch when ready for a pre-release (alpha, beta, rc).
-    * Trigger a build on [builds.naturalcapitalproject.org](http://builds.naturalcapitalproject.org) for the tag.
-    * Have one other engineer test the release.
-    * Continue work on the release branch as needed, committing against the release issue.
+    * Specific items to check:
+        1. If necessary, update `invest_natcap/__init__.py` to indicate the required version of PyGeoprocessing.  Also update this in `requirements.txt`.
+        2. Verify `HISTORY.rst` is up-to-date with the latest changes.  Compare this against the features merged into develop since the last release.
+        3. Check the static API docs for correctness.
+        4. Verify the requirements are correct in `README_PYTHON.rst`.
+        5. Check the user's guide version in `versions.json`.  Is it up-to-date?
+    * When ready to test a build:
+        * Tag the invest repository on the `release/<version>` branch when ready for a pre-release (alpha, beta, rc).
+        * Trigger a build on [builds.naturalcapitalproject.org](http://builds.naturalcapitalproject.org) for the tag.
+        * Have one other engineer test the release.
+        * Continue work on the release branch as needed, committing against the release issue.
 
 
 * When ready to do a full release:
