@@ -10,6 +10,13 @@
     * When ready to test a build:
         * Tag the invest repository on the `release/<version>` branch when ready for a pre-release (alpha, beta, rc).
         * Trigger a build on [builds.naturalcapitalproject.org](http://builds.naturalcapitalproject.org) for the tag.
+        * On Windows, do an automated runthrough:
+            * Download the Windows build to test
+            * Install the build along with ALL sample data.
+            * At a CMD prompt:
+                * `cd C:\InVEST_<version>\invest-3-x86`
+                * `.\testall.bat`
+                * Ensure that there were no failures or crashes when running the test operation.
         * Have one other engineer test the release.
         * Continue work on the release branch as needed, committing against the release issue.
 
