@@ -34,3 +34,4 @@
     * Update the installer download link on the download page of the natcap website.
     * Email `natcap-staff (natcap-staff@lists.stanford.edu)` with the news and post to forum.
     * Go over any relevant changes with the Communications Team (currently Victoria)
+    * Tweet it!  And be sure to mention `@natcapproject`.
