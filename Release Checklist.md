@@ -15,7 +15,8 @@
             * Install the build along with ALL sample data.
             * At a CMD prompt:
                 * `cd C:\InVEST_<version>\invest-3-x86`
-                * `.\testall.bat`
+                * `.\invest-autotest.bat`
+                    * NOTE: This uses whatever python is on the PATH.  Must be Python >= 2.7
                 * Ensure that there were no failures or crashes when running the test operation.
         * Have one other engineer test the release.
         * Continue work on the release branch as needed, committing against the release issue.
