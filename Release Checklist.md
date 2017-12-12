@@ -31,6 +31,8 @@
 
 * Post-release:
     * From a **fresh clone** of `natcap.invest`, build and upload `natcap.invest` sdist and wheels to PyPI.
+        * Option 1: `python setup.py sdist bdist_wheel upload`
+        * Option 2: `twine upload <file> --repository-url="https://upload.pypi.org/legacy/"`
     * Upload the InVEST Windows installer and documentation to `dataportal/invest-releases`
     * Update the installer download link on the download page of the natcap website.
     * Email `natcap-staff (natcap-staff@lists.stanford.edu)` with the news and post to forum.
