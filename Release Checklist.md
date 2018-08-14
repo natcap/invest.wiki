@@ -5,8 +5,8 @@
         1. If necessary, update `invest_natcap/__init__.py` to indicate the required version of PyGeoprocessing.  Also update this in `requirements.txt`.
         2. Verify `HISTORY.rst` is up-to-date with the latest changes.  Compare this against the features merged into develop since the last release.
         3. Check the static API docs for correctness.
-        4. Verify the requirements are correct in `README_PYTHON.rst`.
-        5. Check the user's guide version in `versions.json`.  Is it up-to-date?
+        4. Verify the requirements are correct in `README_PYTHON.rst`. (`python setup.py --long-description`)
+        5. Check the user's guide version in `Makefile`.  Is it up-to-date?
     * When ready to test a build:
         * Tag the invest repository on the `release/<version>` branch when ready for a pre-release (alpha, beta, rc).
         * Trigger a build on [builds.naturalcapitalproject.org](http://builds.naturalcapitalproject.org) for the tag.
