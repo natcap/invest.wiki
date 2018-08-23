@@ -21,5 +21,6 @@
 
 
 When the source code is all set and PRed in,
+
 * Update the deprecated models page http://data.naturalcapitalproject.org/invest-releases/deprecated_models.html to link to the last full release with this model.
 * Email Henry (as training coordinator) and Sarah (as communications manager) with the deprecations
