@@ -12,7 +12,11 @@
     * `svn rm` any test data from `invest-test-data` subversion repository and update `Makefile` with the new svn rev.
     * Make sure the remaining tests run through!
 * Remove the model from the InVEST distribution
-    * Remove the model's datastack (`.invs.json` or `.invest.json`) file from the root of the `data/invest-data` repository and update `Makefile` with the commit.
+    * Update the svn repository at `data/invest data`:
+        * Remove the model's datastack (`.invs.json` or `.invest.json`) file from the SVN data repo root.
+        * Remove any sample data from the svn repo that is only used by this model.
+        * Remove the model's entry from the `ZIPDIRS` list in `Makefile` if needed.
+        * Update the `Makefile` with the new svn revision.
     * Remove any start menu links from the installer at `installer/windows/invest_installer.nsi`
     * Remove the model's datastack entry/entries from `scripts/invest-autotest.py`
     * Remove the user's guide chapter from the User's Guide repository and update the User's Guide revision in the Makefile accordingly.
