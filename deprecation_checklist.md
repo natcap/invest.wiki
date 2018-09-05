@@ -20,7 +20,7 @@
     * Remove any start menu links from the installer at `installer/windows/invest_installer.nsi`
     * Remove the model's datastack entry/entries from `scripts/invest-autotest.py`
     * Remove the user's guide chapter from the User's Guide repository and update the User's Guide revision in the Makefile accordingly.
-    * Remove the model from IUI scenarios in scripts/create-parameter-set-from-iui-config.py.
+    * Remove the model from IUI scenarios in `scripts/create-parameter-set-from-iui-config.py`
 * Update `HISTORY.rst` to note the change.
 * Build the binaries to verify that everything builds correctly.
 * Do a pull request on all this!
