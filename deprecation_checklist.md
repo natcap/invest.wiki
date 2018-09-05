@@ -21,6 +21,7 @@
     * Remove the model's datastack entry/entries from `scripts/invest-autotest.py`
     * Remove the user's guide chapter from the User's Guide repository and update the User's Guide revision in the Makefile accordingly.
 * Update `HISTORY.rst` to note the change.
+* Build the binaries to verify that everything builds correctly.
 * Do a pull request on all this!
 
 
