@@ -1,5 +1,10 @@
 # Welcome to the InVEST Wiki!
 
+## Specs
+
+- [InVEST Model Spec](./spec_invest.md)
+
+
 ## Pages
 
 - [Libraries Used with InVEST](https://bitbucket.org/natcap/invest/wiki/Libraries%20Used%20with%20InVEST)
