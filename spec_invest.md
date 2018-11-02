@@ -87,8 +87,7 @@ The args dict passed to execute should have the following structure:
 		appended to the end of all files (not directories) created by the model run
 		within the workspace.
    * `n_workers`
-	  * If this parameter is included in args, the value provided (when cast to
-		an int) must be positive.  Represents the number of computational workers the
+	  * If this parameter is included in args, the value provided must cast to an integer.  Represents the number of computational workers the
 		model's graph of tasks may use.  If the model does not use taskgraph to execute
 		its tasks, this args parameter should be ignored.
 * Values should be serializable (`str`, `int`, `float`, `None`, ...).  Nested python data
