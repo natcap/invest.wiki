@@ -368,4 +368,20 @@ Unfortunately, adopting new dependencies can be costly:
 Adding dependencies can be a Very Good Thing, but it should be done with tech
 lead approval or team consensus.
 
+### Documenting code within natcap.invest
+
+InVEST uses Google-style docstrings within sphinx, which is one of the more
+readable of the docstring format standards.
+(http://www.sphinx-doc.org/en/master/usage/extensions/napoleon.html).
+Important sections of the docstring to consider are:
+
+* Args or Parameters, for describing the parameters of the function,
+  including the type, whether it's optional, and any required structure
+  or format details.
+* Returns, for describing any return values of the function.
+* Raises, if the function raises exceptions as part of the expected interface
+  of the function.  So, if someone can call this function, have the function
+  raise an exception and have that be part of the normal flow of the program,
+  that exception should be documented.  No need to document all possible
+  error states that might arise.
 
