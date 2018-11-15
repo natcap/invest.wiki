@@ -370,10 +370,11 @@ lead approval or team consensus.
 
 ### Documenting code within natcap.invest
 
-InVEST uses Google-style docstrings within sphinx, which is one of the more
-readable of the docstring format standards.
-(http://www.sphinx-doc.org/en/master/usage/extensions/napoleon.html).
-Important sections of the docstring to consider are:
+#### Docstrings
+
+InVEST uses [Google-style docstrings within sphinx](http://www.sphinx-doc.org/en/master/usage/extensions/napoleon.html),
+which is one of the more readable of the docstring format standards.  Important
+sections of the docstring to consider are:
 
 * Args or Parameters, for describing the parameters of the function,
   including the type, whether it's optional, and any required structure
@@ -384,4 +385,12 @@ Important sections of the docstring to consider are:
   raise an exception and have that be part of the normal flow of the program,
   that exception should be documented.  No need to document all possible
   error states that might arise.
+
+#### Inline comments
+
+Inline comments should be considered a part of the source code itself, and
+should provide helpful contextual information. Consider future maintenance
+of the software when writing these docstrings.  What is not 100% clear from
+reading the source code itself?  Why was a constant chosen?  How was a given
+technical decision or approximation chosen?
 
