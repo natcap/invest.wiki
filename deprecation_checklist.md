@@ -12,7 +12,7 @@
     * `svn rm` any test data from `invest-test-data` subversion repository and update `Makefile` with the new svn rev.
     * Make sure the remaining tests run through!
 * Remove the model from the InVEST distribution
-    * Update the svn repository at `data/invest data`:
+    * Update the svn sample data repository at `data/invest-data`:
         * Remove the model's datastack (`.invs.json` or `.invest.json`) file from the SVN data repo root.
         * Remove any sample data from the svn repo that is only used by this model.
         * Remove the model's entry from the `ZIPDIRS` list in `Makefile` if needed.
