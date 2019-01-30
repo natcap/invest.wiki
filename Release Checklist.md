@@ -7,7 +7,6 @@
         3. Verify the requirements are correct in `README_PYTHON.rst`. (`python setup.py --long-description`)
         4. Check the user's guide version in `Makefile`.  Is it up-to-date?
     * When ready to test a build:
-        * Tag the invest repository on the `release/<version>` branch when ready for a pre-release (alpha, beta, rc).
         * Trigger a build on [builds.naturalcapitalproject.org](http://builds.naturalcapitalproject.org) for the tag.
         * On Windows, do an automated runthrough:
             * Download the Windows build to test
