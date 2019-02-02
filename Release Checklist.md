@@ -32,8 +32,9 @@
     * From a **fresh clone** of `natcap.invest`, build and upload `natcap.invest` sdist and wheels to PyPI.
         * Option 1: `python setup.py sdist bdist_wheel upload`
         * Option 2: `twine upload <file> --repository-url="https://upload.pypi.org/legacy/"`
-    * Upload the InVEST Windows installer and documentation to `dataportal/invest-releases`
+    * On jenkins, trigger a build of the new version from the `natcap/invest` repo.  This will put the InVEST binaries onto the InVEST releases page.
+        * SSH into dataportal and update `index.html` in `public_html/invest-releases` directory there to include the latest release version.  Files should have been copied into this directory as part of the jenkins build.
     * Update the installer download link on the download page of the natcap website.
     * Email `natcap-staff (natcap-staff@lists.stanford.edu)` with the news and post to forum.
-    * Go over any relevant changes with the Communications Team (currently Victoria)
+    * Go over any relevant changes with the Communications Team (currently Sarah) to make sure website and related comms-managed materials are up-to-date.
     * Tweet it!  And be sure to mention `@natcapproject`.
