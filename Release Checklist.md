@@ -40,4 +40,5 @@
     * Update the installer download link on the download page of the natcap website.
     * Email `natcap-staff (natcap-staff@lists.stanford.edu)` with the news and post to forum.
     * Go over any relevant changes with the Communications Team (currently Sarah) to make sure website and related comms-managed materials are up-to-date.
+    * On the natcap slack channel, announce the package version update to natcap.invest on `#softwareteam`.
     * Tweet it!  And be sure to mention `@natcapproject`.
