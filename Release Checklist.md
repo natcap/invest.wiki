@@ -42,3 +42,5 @@
     * Go over any relevant changes with the Communications Team (currently Sarah) to make sure website and related comms-managed materials are up-to-date.
     * On the natcap slack channel, announce the package version update to natcap.invest on `#softwareteam`.
     * Tweet it!  And be sure to mention `@natcapproject`.
+    * Close all merged branches: https://bitbucket.org/natcap/invest/branches/?status=merged
+    * Scrub any new/open issues that have otherwise been resolved/merged in the release: https://bitbucket.org/natcap/invest/issues?status=new&status=open
