@@ -5,7 +5,7 @@
         1. Verify `HISTORY.rst` is up-to-date with the latest changes.  Compare this against the features merged into develop since the last release.
         2. Check the static API docs for correctness.
         3. Verify the requirements are correct in `README_PYTHON.rst`. (`python setup.py --long-description`)
-        4. Check the user's guide version in `Makefile`.  Is it up-to-date?
+        4. Tag the latest revision of the InVEST User's Guide with the InVEST version we're working on releasing.  Make sure that the `Makefile` UG version has this correct version.
     * When ready to test a build:
         * Trigger a build on [builds.naturalcapitalproject.org](http://builds.naturalcapitalproject.org) for the tag.
         * On Windows, do an automated runthrough:
