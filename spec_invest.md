@@ -258,14 +258,14 @@ read and write whole blocks (or groups of contiguous blocks) at a time.  We
 have two helper tools for this purpose:
 
 * `pygeoprocessing.raster_calculator`, for when:
-   * Operations are local only to a stack of aligned pixels
-   * The operation being performed on a pixel stack doesn't care about where it
-     is within a raster
-   * An output raster needs to be created
+    * Operations are local only to a stack of aligned pixels
+    * The operation being performed on a pixel stack doesn't care about where it
+      is within a raster
+    * An output raster needs to be created
 * `pygeoprocessing.iterblocks`, for when:
-   * You need to iterate over one or more aligned rasters and read pixel values
-     to compute something (example 'what is the set of unique values in this
-     LULC raster?')
+    * You need to iterate over one or more aligned rasters and read pixel values
+      to compute something (example 'what is the set of unique values in this
+      LULC raster?')
 
 In both of these cases, the functions merely handle the reading and writing to
 and from the rasters ... numpy operations are usually the best way to interact
