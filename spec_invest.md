@@ -362,7 +362,7 @@ Unfortunately, adopting new dependencies can be costly:
 	  against was compiled with slightly different flags, leading to a hard crash
 	  under certain circumstances.  See [this github issue](https://github.com/Toblerity/Shapely/issues/260) for how things shook out.
 * Software libraries are developed under myriad different licenses, which makes
-  distribution tricky and, in some cases (as with the GPL), could add a variety
+  distribution tricky and, in some cases ([as with the GPL](http://www.ifross.org/en/what-obligations-are-involved-distributing-software-licensed-under-gplv2)), could add a variety
   of legal liabilities to The Natural Capital Project.
 
 Adding dependencies can be a Very Good Thing, but it should be done with tech
