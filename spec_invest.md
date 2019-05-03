@@ -360,7 +360,7 @@ Unfortunately, adopting new dependencies can be costly:
 	  Shapely and the OGR library, both of which are compiled against the C++ library
 	  GEOS, used for geometric operations.  The C++ library that each was compiled
 	  against was compiled with slightly different flags, leading to a hard crash
-	  under certain circumstances.  See this github issue for how things shook out.
+	  under certain circumstances.  See [this github issue](https://github.com/Toblerity/Shapely/issues/260) for how things shook out.
 * Software libraries are developed under myriad different licenses, which makes
   distribution tricky and, in some cases (as with the GPL), could add a variety
   of legal liabilities to The Natural Capital Project.
@@ -393,4 +393,3 @@ should provide helpful contextual information. Consider future maintenance
 of the software when writing these docstrings.  What is not 100% clear from
 reading the source code itself?  Why was a constant chosen?  How was a given
 technical decision or approximation chosen?
-
