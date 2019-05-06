@@ -7,7 +7,7 @@
         3. Verify the requirements are correct in `README_PYTHON.rst`. (`python setup.py --long-description`)
         4. Tag the latest revision of the InVEST User's Guide with the InVEST version we're working on releasing.  Make sure that the `Makefile` UG version has this correct version.
     * When ready to test a build:
-        * Trigger a build on [builds.naturalcapitalproject.org](http://builds.naturalcapitalproject.org) for the tag.
+        * Trigger a `win32-installer` pipeline build on BitBucket for the tag.
         * On Windows, do an automated runthrough:
             * Download the Windows build to test
             * Install the build along with ALL sample data.
