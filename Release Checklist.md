@@ -42,6 +42,9 @@
             * `python -m twine upload <file> --repository-url="https://upload.pypi.org/legacy/"`
     * On jenkins, trigger a build of the new version from the `natcap/invest` repo.  This will put the InVEST binaries onto the InVEST releases page.
         * SSH into dataportal and update `index.html` in `public_html/invest-releases` directory there to include the latest release version.  Files should have been copied into this directory as part of the jenkins build.
+    * In the User's Guide repo, tag the revision used in the release with the release version.
+        * `hg tag -r <UG repo version used in release> <release version>`
+        * Push the changes back and make sure the latest revision is built correctly via pipelines.
     * Update the installer download link on the download page of the natcap website.
     * Email `natcap-staff (natcap-staff@lists.stanford.edu)` with the news and post to forum.
     * Go over any relevant changes with the Communications Team (currently Sarah) to make sure website and related comms-managed materials are up-to-date.
