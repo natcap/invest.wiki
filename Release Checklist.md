@@ -29,7 +29,8 @@
 
 
 * Post-release:
-    * From a **fresh clone** of `natcap.invest`, build and upload `natcap.invest` sdist and wheels to PyPI.
+    * From a **fresh clone** of `natcap.invest` (updated to the release tag), build and upload `natcap.invest` sdist and wheels to PyPI.
+        * Step 0: Make sure you're on the correct version (`python setup.py --version`)
         * Step 1: Build the python distributions with either:
             * `make python_packages`
             * `python setup.py sdist bdist_wheel`
