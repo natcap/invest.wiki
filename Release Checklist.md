@@ -33,8 +33,8 @@
         * Step 1: Build the python distributions with either:
             * `make python_packages`
             * `python setup.py sdist bdist_wheel`
-        * Step 2: Upload the wheels to PyPI.  `twine` is recommended for this.
-            * `twine upload <file> --repository-url="https://upload.pypi.org/legacy/"`
+        * Step 2: Upload the wheels to PyPI.  `twine` (`python -m pip install twine`) is recommended for this.
+            * `python -m twine upload <file> --repository-url="https://upload.pypi.org/legacy/"`
     * On jenkins, trigger a build of the new version from the `natcap/invest` repo.  This will put the InVEST binaries onto the InVEST releases page.
         * SSH into dataportal and update `index.html` in `public_html/invest-releases` directory there to include the latest release version.  Files should have been copied into this directory as part of the jenkins build.
     * Update the installer download link on the download page of the natcap website.
