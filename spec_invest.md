@@ -328,13 +328,13 @@ which level to use:
 * `logging.DEBUG`: information intended for a developer or model maintainer.
 * `logging.INFO`: user-facing information like progress logging.
 * `logging.WARNING`: something doesn't quite make sense or is likely to produce an error.
-   * N.B: It's often useful to fix or prevent the cases where warnings would be
-     needed rather than warning a user of something. (Real-world example: if a
-     user passes two rasters with the "same" projection, but their WKT are
-     slightly different, GDAL interprets them as different. In this case,
-     rather than raise an Exception, InVEST will log the error and proceed. If
-     the output looks off, the user can look back and see the projection
-     warning to see if it is relevant).
+    * N.B: It's often useful to fix or prevent the cases where warnings would be
+      needed rather than warning a user of something. (Real-world example: if a
+      user passes two rasters with the "same" projection, but their WKT are
+      slightly different, GDAL interprets them as different. In this case,
+      rather than raise an Exception, InVEST will log the error and proceed. If
+      the output looks off, the user can look back and see the projection
+      warning to see if it is relevant).
 * `logging.ERROR`: something went very wrong but no Exception will be raised.
   An example of this might be a server processing function that is tolerant of
   a spotty network connection. If an operation fails and it makes sense to try
