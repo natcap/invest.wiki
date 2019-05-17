@@ -70,10 +70,9 @@ The args dict passed to execute should have the following structure:
 * Keys should be python strings of ASCII lowercase alphanumeric words separated
   by underscores.
 * Keys should be named sensibly according to the value that they represent.  Examples include:
-
-    * landcover_raster_path
-    * farms_vector_path
-    * landcover_biophysical_table_path
+    * `landcover_raster_path`
+    * `farms_vector_path`
+    * `landcover_biophysical_table_path`
 * Several keys are standardized across all InVEST models:
     * `workspace_dir`
         * Required parameter.
@@ -91,6 +90,7 @@ The args dict passed to execute should have the following structure:
           Represents the number of computational workers the model's graph of tasks may use.
           If the model does not use taskgraph to execute its tasks, this args parameter
           should be ignored.
+
 * Values should be serializable (`str`, `int`, `float`, `None`, ...).  Nested python data
   structures (`dict`, `list`, `tuple`) are ok where it makes sense to use them.
 * If a value is a string, it should be encoded as UTF-8.
