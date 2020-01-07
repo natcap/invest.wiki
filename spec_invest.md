@@ -97,34 +97,35 @@ The args dict passed to execute should have the following structure:
 
 #### The ARGS_SPEC
 
-All InVEST models will own a data structure with information about the model’s inputs.  This will be a dictionary (`ARGS_SPEC`) with the structure detailed below.  The `ARGS_SPEC` will be used in a validation function, reducing the amount of work needed to properly and effectively validate model inputs.
+All InVEST models will own a data structure with information about the model’s inputs.  
+This will be a dictionary (`ARGS_SPEC`) with the structure detailed below.  
+The `ARGS_SPEC` will be used in a validation function, reducing the amount of work needed to properly and effectively validate model inputs.
 
-ARGS_SPEC Structure
-* model_name: “Habitat Risk Assessment” (The human-readable name of the model)
-* module: “natcap.invest.hra” (The python-importable module name, in practice, use `__name__`)
-* Userguide_html: “habitat_risk_assessment.html” (The html page of the UG for this model, relative to the sphinx HTML build root)
-* args_with_spatial_overlap:
-  - spatial_keys: [list of string keys]
-  - different_projections_ok: True or False
-* args: (A dict describing all possible args keys to the model)
-  - <args_key>: (the args key, e.g. ‘workspace_dir’)
-  - name: The human-readable name of this input
-  - type: <string type> (one of the following):
-      * “Directory” - a directory that may or may not exist on disk
-      * “File” - a file that may or may not exist on disk
-      * “Raster” - a raster that can be opened with GDAL
-      * “Vector” - a vector that can be opened with GDAL
-      * “CSV” - a CSV on disk (comma-or-semicolon delimited, possibly with a UTF-8 BOM)
-      * “Number” - a scalar value.
-      * “FreestyleString” - a string that the user may customize with any valid character
-      * “OptionString” - a string where the value must belong to a set of options.
-      * “Boolean” - either true or false (or something that can be cast to True or False)
-  - required: true | false | <boolean expression of args_keys>
-      * If true, the input is required.
-      * If false, the input is optional.
-      * If an expression, the input is conditionally required based on evaluating the expression.
-* about: String text about this input.
-* validation_options: (type-specific validation options. The options listed here are passed as kwargs to the appropriate `check_*` function defined in `natcap.invest.validate`. See those function definitions and docstrings for more details.
+* "model_name": “Habitat Risk Assessment” (The human-readable name of the model)  
+* "module": “natcap.invest.hra” (The python-importable module name, in practice, use `__name__`)
+* "userguide_html": “habitat_risk_assessment.html” (The html page of the UG for this model, relative to the sphinx HTML build root)
+* "args_with_spatial_overlap":
+    * "spatial_keys": [list of string keys]
+    * "different_projections_ok": True or False
+* "args": (A dict describing all possible args keys to the model)
+    * <args_key>: (the args key, e.g. ‘workspace_dir’)
+    * "name": The human-readable name of this input
+    * "type": <string type> (one of the following):
+        * “Directory” - a directory that may or may not exist on disk
+        * “File” - a file that may or may not exist on disk
+        * “Raster” - a raster that can be opened with GDAL
+        * “Vector” - a vector that can be opened with GDAL
+        * “CSV” - a CSV on disk (comma-or-semicolon delimited, possibly with a UTF-8 BOM)
+        * “Number” - a scalar value.
+        * “FreestyleString” - a string that the user may customize with any valid character
+        * “OptionString” - a string where the value must belong to a set of options.
+        * “Boolean” - either true or false (or something that can be cast to True or False)
+    * "required": true | false | <boolean expression of args_keys>
+        * If true, the input is required.
+        * If false, the input is optional.
+        * If an expression, the input is conditionally required based on evaluating the expression.
+* "about": String text about this input.
+* "validation_options": (type-specific validation options. The options listed here are passed as kwargs to the appropriate `check_*` function defined in `natcap.invest.validation`. See those function definitions and docstrings for more details.
 
 #### What happens within execute()
 Much of what happens within the model is very specific to the model at hand.
