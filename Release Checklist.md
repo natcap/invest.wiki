@@ -14,7 +14,7 @@
             * At a CMD prompt:
                 * `cd C:\InVEST_<version>\invest-3-x86`
                 * `.\invest-autotest.bat`
-                    * NOTE: This uses whatever python is on the PATH.  Must be Python >= 2.7
+                    * NOTE: This uses whatever python is on the PATH.  Must be Python >= 2.7 and 32-bit
                     * NOTE: Use `cmd` or something comparable.  Running in powershell will cause it to hang, and I haven't had the time to debug why.
                 * Ensure that there were no failures or crashes when running the test operation.
         * Have one other engineer test the release.
