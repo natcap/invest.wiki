@@ -4,7 +4,7 @@
     * Specific items to check:
         1. Verify `HISTORY.rst` is up-to-date with the latest changes.  Compare this against the features merged into develop since the last release.
         2. Check the static API docs for correctness.
-        3. Verify the requirements are correct in `README_PYTHON.rst`. (`python setup.py --long-description`)
+        3. Verify the requirements are correct in `README_PYTHON.rst`. (`python setup.py --long-description` (requirements used to be listed statically in this readme, but now are dynamic, so this check is not so critical.
         4. Tag the latest revision of the InVEST User's Guide with the InVEST version we're working on releasing.  Make sure that the `Makefile` UG version has this correct version.
     * When ready to test a build:
         * Trigger a `win32-installer` pipeline build on BitBucket for the tag.
