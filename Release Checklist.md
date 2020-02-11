@@ -17,6 +17,9 @@
                     * NOTE: This uses whatever python is on the PATH.  Must be Python >= 2.7 and 32-bit
                     * NOTE: Use `cmd` or something comparable.  Running in powershell will cause it to hang, and I haven't had the time to debug why.
                 * Ensure that there were no failures or crashes when running the test operation.
+        * On Mac, run `ci/mac_mini_build_process.sh` on the Mac mini build agent
+            * unzip and launch the application inside `dist/` and test models
+            * run the autotest script e.g.: `python invest-autotest.py --cwd ../data/invest-sample-data --binary ../dist/invest/invest`
         * Have one other engineer test the release.
         * Continue work on the release branch as needed, committing against the release issue.
 
