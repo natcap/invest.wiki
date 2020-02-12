@@ -43,8 +43,9 @@
                 * `pip install --index-url https://test.pypi.org/simple/ natcap.invest`
         * Step 2: Upload the wheels to PyPI.  
             * `python -m twine upload <file> --repository-url="https://upload.pypi.org/legacy/"`
-    * On jenkins, trigger a build of the new version from the `natcap/invest` repo.  This will put the InVEST binaries onto the InVEST releases page.
-        * SSH into dataportal and update `index.html` in `public_html/invest-releases` directory there to include the latest release version.  Files should have been copied into this directory as part of the jenkins build.
+    * ~~On jenkins, trigger a build of the new version from the `natcap/invest` repo.  This will put the InVEST binaries onto the InVEST releases page.~~
+        * ~~SSH into dataportal and update `index.html` in `public_html/invest-releases` directory there to include the latest release version.  Files should have been copied into this directory as part of the jenkins build.~~
+    * Confirm that an appveyor build was triggered and completed after the merge into natcap/invest. Also confirm the build artifacts are present at http://releases.naturalcapitalproject.org/?prefix=invest/
     * In the User's Guide repo, tag the revision used in the release with the release version.
         * `hg tag -r <UG repo version used in release> <release version>`
         * Push the changes back and make sure the latest revision is built correctly via pipelines.
