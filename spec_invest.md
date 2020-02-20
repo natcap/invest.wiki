@@ -13,11 +13,12 @@ An InVEST model should:
   science lead for the model
 * Have sample data and a datastack parameter set in the invest-data repository
   and accessible by the Windows Installer
-* Have documented functions (see [PEP 257](https://www.python.org/dev/peps/pep-0257/))
+* Have documented functions (see [PEP 257](https://www.python.org/dev/peps/pep-0257/)).
+  These can be programmatically verified with pycodestyle (`pip install pycodestyle`)
 * Use [PEP 8](https://www.python.org/dev/peps/pep-0008/) for code style where reasonable
 * Use [taskgraph](https://bitbucket.org/natcap/taskgraph) where there would be
   statistically significant gains in runtime performance for the use case of
-  the model (otherwise, avoid the complexity
+  the model (it's better to avoid the complexity unless it helps.)
 
 
 ## InVEST Model Implementation Notes
@@ -36,7 +37,7 @@ resources would be saved into the same directory.
 It's helpful if we can all agree on a few things about how InVEST models should be written.
 
 * Use UTF-8 file encodings where possible.
-    * TL;DR: Use "# coding: UTF-8" at the top of your python files.
+    * Use `# coding: UTF-8` at the top of your python files.
     * The full spec for how python interprets this is in 
       [PEP 263](https://www.python.org/dev/peps/pep-0263/)
     * Check your editor documentation for setting this as well, in case the 
@@ -49,16 +50,16 @@ It's helpful if we can all agree on a few things about how InVEST models should 
 
 ### The execute function
 
-Every InVEST model has a function called execute that takes a single parameter,
-a dict called args, containing arguments to the model.  The execute function
+Every InVEST model has a function called `execute` that takes a single parameter,
+a dict called `args`, containing arguments to the model.  The execute function
 has a few consistent behaviors:
 
-* When execute is called, it begins executing the model with the user's inputs
+* When `execute` is called, it begins executing the model with the user's inputs
   and blocks until the model completes successfully or raises an exception.
-* The execute function does not return a value; it implicitly returns None.
+* The `execute` function does not return a value; it implicitly returns `None`.
 * It is expected that `execute` will attempt to reasonably validate inputs
   early in its execution.
-* Execute should not have any known side effects other than writing temporary,
+* `execute` should not have any known side effects other than writing temporary,
   intermediate and output files to the defined workspace.  The model should not
   modify the incoming args dict in any way.
 
@@ -110,7 +111,7 @@ The `ARGS_SPEC` will be used in a validation function, reducing the amount of wo
 * "args": (A dict describing all possible args keys to the model)
     * <args_key>: (the args key, e.g. ‘workspace_dir’)
     * "name": The human-readable name of this input
-    * "type": <string type> (one of the following):
+    * "type": `<string type>` (one of the following):
         * “Directory” - a directory that may or may not exist on disk
         * “File” - a file that may or may not exist on disk
         * “Raster” - a raster that can be opened with GDAL
@@ -120,12 +121,15 @@ The `ARGS_SPEC` will be used in a validation function, reducing the amount of wo
         * “FreestyleString” - a string that the user may customize with any valid character
         * “OptionString” - a string where the value must belong to a set of options.
         * “Boolean” - either true or false (or something that can be cast to True or False)
-    * "required": true | false | <boolean expression of args_keys>
-        * If true, the input is required.
-        * If false, the input is optional.
+    * "required": `True` | `False` | `<boolean expression of args_keys>`
+        * If `True`, the input is required.
+        * If `False`, the input is optional.
         * If an expression, the input is conditionally required based on evaluating the expression.
-* "about": String text about this input.
-* "validation_options": (type-specific validation options. The options listed here are passed as kwargs to the appropriate `check_*` function defined in `natcap.invest.validation`. See those function definitions and docstrings for more details.
+          If any args keys are provided within the expression, they will evaluate to either
+          `True` or `False` depending on whether the key-value pair is present in `args`,
+          there is a value associated with that key, and that value is truthy.
+    * "about": String text about this input.
+    * "validation_options": (type-specific validation options. The options listed here are passed as kwargs to the appropriate `check_*` function defined in `natcap.invest.validation`. See those function definitions and docstrings for more details.
 
 #### What happens within execute()
 Much of what happens within the model is very specific to the model at hand.
@@ -135,27 +139,36 @@ models.
 ##### Spatial alignment
 
 We've found it to be very useful to have a step in the model where inputs are
-all 'aligned'.  By alignment, we mean that the set of inputs to be processed
+all 'aligned'.  By alignment, we mean that the set of spatial inputs to be processed
 are mutated to a state where:
 
-* The bounding boxes of all spatial inputs intersect in a way that makes sense
-  for the model.  Often, but not always, this is the intersection of all of the
-  inputs' bounding boxes.
-* The resolution and extents of the rasters to be processed all match
-  perfectly.  Note that this will need to include some interpolation scheme
-  appropriate for the inputs provided which will be context relevant to the
-  model (a DEM might be linearly interpolated while a LULC might use `mode`)
+1. The bounding boxes of all spatial inputs intersect in a way that makes sense
+   for the model.  Often, but not always, this is the intersection of all of the
+   inputs' bounding boxes.
+2. The resolution and extents of the rasters to be processed all match
+   perfectly.  Note that this will need to include some interpolation scheme
+   appropriate for the inputs provided which will be context relevant to the
+   model (a DEM might be linearly interpolated while a LULC might use `mode`).
 
 For rasters, this step is primarily handled by
 `pygeoprocessing.align_and_resize_raster_stack`.  Vector alignment is a bit
-different and varies by model.
+different and varies by model according to the model's use case.  As always,
+the spatial alignment performed should be appropriate and necessary for the model.
 
 ##### Filepath management
 
 InVEST models write a variety of files as their primary outputs, and so,
 regardless of the contents of the file, the model will need to decide where a
 file should be saved.  We don't have a single, great way to handle filepaths,
-so what you use will depend on your use case.
+so what you use will depend on your use case.  The two approaches you'll see
+most commonly are 1) a file registry object and 2) the static definition of
+filepaths according to string patterns, where the pattern is replaced by some
+string derived from user input.  Note that approach #1 is commonly used when
+the model always produces the same files (see SDR) and approach #2 is
+commonly used when the files produced depend greatly on user input
+(see Pollination).  Within approach #2, some models define patterns as
+module-level variables, and others define the paths within `execute`.  Use
+your best judgement to determine what makes sense for the model.
 
 ##### File suffixes
 
@@ -165,7 +178,7 @@ it should be used in determining filepaths.
 
 A suffix is constructed with the following rules:
 
-* If the suffix args key is present but the string has no characters in it,
+* If the `results_suffix` args key is present but the string has no characters in it,
   ignore the suffix.
 * If the suffix starts with an underscore, ignore the leading underscore.
 * Otherwise, prepend an underscore to the file suffix.
@@ -180,7 +193,7 @@ Within the workspace, it's common for models to have folders such as:
 * `workspace/output`
 * `workspace/intermediate`
 
-For models that use taskgraph, a cache directory is stored within the workspace
+For models that use `taskgraph`, a cache directory is stored within the workspace
 as well[1].  Temporary files and temporary folders are created within the
 workspace, sometimes within the intermediate directory, sometimes in their own
 directory.   The location for each of these should make sense in the context of
@@ -189,7 +202,7 @@ the problem being solved.
 For directory creation, consider using the `natcap.invest.utils` function
 `make_directories()`.  For creating temporary directories, consider using
 `tempfile.mkdtemp()` with some of the optional arguments to clarify the purpose
-of the new directory.
+and parent folder of the new directory.
 
 ##### Temporary files
 
@@ -207,8 +220,8 @@ whichever version of GDAL InVEST is built against.
 
 For output spatial files, however, InVEST should write rasters as GeoTiffs and
 vectors as ESRI Shapefiles or geopackages[2] unless some other format makes
-sense for the domain of this model.  FYI, PyGeoprocessing exclusively writes
-GeoTiffs for output rasters.
+sense for the domain of this model.  PyGeoprocessing writes GeoTiffs for
+output rasters by default.
 
 ##### Tabular file format: CSV
 
@@ -229,7 +242,7 @@ pygeoprocessing.  Some examples of this include:
 * Variables representing filepaths end with '_path'
    * If you see something with 'uri' in it, please rename or delete it.  We
      used to call filepaths 'uri's.  This is incorrect; InVEST uses local
-     filepaths.
+     filepaths, not URIs.
 * Input file path variable names start with 'base_'
 * Output files to a function start with 'target_
 * If a variable indicates a raster, vector or table, include 'raster',
@@ -251,9 +264,10 @@ library 'taskgraph', we're allowing a model to be able to:
 
 Specific suggestions about taskgraph are:
 
-* Use the 'n_workers' args key (cast as an int) as the n_workers parameter to
+* Use the `'n_workers'` args key (cast as an int) as the n_workers parameter to
   taskgraph.  If the user doesn't define a valid value or doesn't define the
-  parameter at all, assume an n_workers value of 0.
+  parameter at all, assume an n_workers value of `-1`, or the current value
+  that indicates synchronous execution and task management.
 
 * Taskgraph requires a directory parameter for where it should store
   information about the tasks it has already computed ("work tokens").  This
@@ -263,7 +277,7 @@ Specific suggestions about taskgraph are:
 
 In Python, loops incur a significant amount of overhead relative to the
 equivalent iteration in C.  While this overhead is near-trivial for limited
-amounts of iteration, this overhead becomes noticeable when iterating over,
+iteration, this overhead becomes noticeable when iterating over,
 say, all the pixels within a raster.  Here are a couple suggestions for
 improving the speed of iteration:
 
@@ -280,7 +294,10 @@ operations to index into and manipulate arrays.  This is often several orders
 of magnitude faster than a simple loop in python.
 
 As a sub-topic of numpy it's also worth noting that you can save array indexes
-for later use to avoid recomputing an index.
+for later use to avoid recomputing an index.  Most InVEST models use numpy's
+[boolean array indexing](https://docs.scipy.org/doc/numpy/reference/arrays.indexing.html#boolean-array-indexing),
+saving the mask of valid pixels to an array called `valid_mask` and then using
+it later with a local operation to minimize the number of pixel-stack operations.
 
 ###### Iterating over raster values
 
@@ -299,6 +316,7 @@ have two helper tools for this purpose:
     * You need to iterate over one or more aligned rasters and read pixel values
       to compute something (example 'what is the set of unique values in this
       LULC raster?')
+    * You need to know where a pixel is within a block or the raster
 
 In both of these cases, the functions merely handle the reading and writing to
 and from the rasters ... numpy operations are usually the best way to interact
@@ -320,13 +338,21 @@ user when they select inputs to the model.
 
 At a minimum, the `validate` function should call:  
 
-`validation_warnings = validation.validate(
-        args, ARGS_SPEC['args'], ARGS_SPEC['args_with_spatial_overlap'])`
+```python
+validation_warnings = validation.validate(
+        args, ARGS_SPEC['args'], ARGS_SPEC['args_with_spatial_overlap'])
+```
 
 and 
 
-`return validation_warnings`
+```python
+return validation_warnings
+```
 
+`validate` may perform other validation that is specific to the model and that
+is outside of the scope of what is provided in the standard `ARGS_SPEC`-based
+validation.  Please ensure the extra validation completes quickly and reliably and
+adheres to the validation API.
 
 The complete spec of the validation API is defined in the [Validation Design
 Doc](https://docs.google.com/document/d/1bFHn5pO2_QxWL_gs7NRzzzN8BaCbsBc40WoZZkxPd78/edit?usp=sharing).
@@ -345,7 +371,7 @@ As a consequence of this, however, print statements will not be captured and
 written to logs.
 
 #### Usage of logging
-```
+```python
 import logging
 
 LOGGER = logging.getLogger(__name__)
@@ -356,7 +382,7 @@ of logger>"`, ask James or Rich.  We believe this issue to be taken care of
 within InVEST, but we could be wrong.
 
 Please do not use `logging.basicConfig()` within InVEST.  This is a function
-that should only be used for an entry point, only the UI or CLI is an entry
+that should only be used for an entry point, and only the UI or CLI is an entry
 point for InVEST.
 
 #### Log level recommendations
