@@ -14,8 +14,9 @@ An InVEST model should:
 * Have sample data and a datastack parameter set in the invest-data repository
   and accessible by the Windows Installer
 * Have documented functions (see [PEP 257](https://www.python.org/dev/peps/pep-0257/)).
-  These can be programmatically verified with pycodestyle (`pip install pycodestyle`)
-* Use [PEP 8](https://www.python.org/dev/peps/pep-0008/) for code style where reasonable
+  These can be programmatically verified with pydocstyle (`pip install pydocstyle`)
+* Use [PEP 8](https://www.python.org/dev/peps/pep-0008/) for code style where reasonable.
+  This can be programmatically validated with pycodestyle (`pip install pycodestyle`).
 * Use [taskgraph](https://bitbucket.org/natcap/taskgraph) where there would be
   statistically significant gains in runtime performance for the use case of
   the model (it's better to avoid the complexity unless it helps.)
@@ -193,7 +194,6 @@ A suffix is constructed with the following rules:
 * If the suffix starts with an underscore, ignore the leading underscore.
 * Otherwise, prepend an underscore to the file suffix.
 
-
 An implementation of the file suffix construction rules is available in the
 `natcap.invest.utils.make_suffix_string(args, suffix_key)` function.
 
@@ -232,6 +232,9 @@ whichever version of GDAL InVEST is built against.
 For output spatial files, however, InVEST should write rasters as GeoTiffs and
 vectors as ESRI Shapefiles or geopackages[2] unless some other format makes
 sense for the domain of this model.
+
+Note that if geopackages are used for output formats, the geopackage's tables
+should also have the file suffix appended to their names.
 
 ##### Tabular file format: CSV
 
