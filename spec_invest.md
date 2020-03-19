@@ -23,6 +23,13 @@ An InVEST model should:
 
 ## InVEST Model Implementation Notes
 
+### Supported versions of Python
+
+InVEST development should, at a minimum, be able to import and execute on whichever
+two versions of python 3.x are currently supported by the Python core developers. Support
+for additional versions can be considered as needed.  Python 2.7 is no longer supported
+by InVEST as of InVEST 3.8.0.
+
 ### Where to save a model's source code
 
 Most models can be contained within a single python file, at
@@ -58,22 +65,25 @@ has a few consistent behaviors:
   and blocks until the model completes successfully or raises an exception.
 * The `execute` function does not return a value; it implicitly returns `None`.
 * It is expected that `execute` will attempt to reasonably validate inputs
-  early in its execution.
+  early in its execution and raise an exception if errors are found.
 * `execute` should not have any known side effects other than writing temporary,
   intermediate and output files to the defined workspace.  The model should not
   modify the incoming args dict in any way.
 
 
-#### The args dict
+#### The `args` dict
 
-The args dict passed to execute should have the following structure:
+The `args` dict passed to execute should have the following structure:
 
 * Keys should be python strings of ASCII lowercase alphanumeric words separated
   by underscores.
-* Keys should be named sensibly according to the value that they represent.  Examples include:
+* Keys should be named sensibly according to the value, action, or option that they
+  represent.  Keys should _not_ reflect how they happen to be visually represented
+  in a particular user interface.  Examples include:
     * `landcover_raster_path`
     * `farms_vector_path`
     * `landcover_biophysical_table_path`
+    * `do_valuation`
 * Several keys are standardized across all InVEST models:
     * `workspace_dir`
         * Required parameter.
@@ -83,11 +93,11 @@ The args dict passed to execute should have the following structure:
           created as part of the model run.  The user must have write access to this
           path.
     * `results_suffix`
-        * If this parameter is included in args, the string provided will be
+        * If this parameter is included in `args`, the string provided will be
 	  appended to the end of all files (not directories) created by the model run
 	  within the workspace.
     * `n_workers`
-        * If this parameter is included in args, the value provided must cast to an integer.
+        * If this parameter is included in `args`, the value provided must cast to an integer.
           Represents the number of computational workers the model's graph of tasks may use.
           If the model does not use taskgraph to execute its tasks, this args parameter
           should be ignored.
@@ -211,7 +221,8 @@ necessary to temporarily write files to disk to avoid keeping more than is
 needed in memory while computing the target output.  Temporary files should be
 written to a location within the workspace (`args['workspace_dir']`), and if
 the files are not intended for public consumption, these files should be
-removed before the model run completes.
+removed before the model run completes.  If a temporary file is intended for
+public consumption, it might be better suited as a non-temporary file.
 
 ##### Geospatial file formats
 
@@ -220,8 +231,7 @@ whichever version of GDAL InVEST is built against.
 
 For output spatial files, however, InVEST should write rasters as GeoTiffs and
 vectors as ESRI Shapefiles or geopackages[2] unless some other format makes
-sense for the domain of this model.  PyGeoprocessing writes GeoTiffs for
-output rasters by default.
+sense for the domain of this model.
 
 ##### Tabular file format: CSV
 
@@ -234,23 +244,29 @@ severely lacking.  Use Pandas if possible.
 
 ##### Variable Names
 
-It's helpful to have descriptive variable names that help a reader to
+It's helpful to have clear, descriptive variable names that help a reader to
 understand what a variable is and what it represents.  Like with args keys,
 some specific recommendations would be to follow the sort of convention used by
 pygeoprocessing.  Some examples of this include:
 
-* Variables representing filepaths end with '_path'
-   * If you see something with 'uri' in it, please rename or delete it.  We
-     used to call filepaths 'uri's.  This is incorrect; InVEST uses local
+* Variables representing filepaths end with `_path`
+   * If you see something with `uri` in it, please rename or delete it.  We
+     used to call filepaths `uri`s.  This is incorrect; InVEST uses local
      filepaths, not URIs.
-* Input file path variable names start with 'base_'
-* Output files to a function start with 'target_
-* If a variable indicates a raster, vector or table, include 'raster',
-  'vector', or 'table' in the variable name
-   * Historically, we referred to rasters as 'dataset's and vectors as
-     'datasource's (and occasionally 'shapefile's), after the internal GDAL
-     nomenclature.  Instead, please use 'raster' and 'vector' here.
-* If a variable represents a list, append '_list' to the variable name
+* Input file path variable names start with `base_`
+* Output files to a function start with `target_`
+* If a variable indicates a raster, vector or table, include `raster`,
+  `vector`, or `table` in the variable name
+   * Historically, we referred to rasters as `dataset`s and vectors as
+     `datasource`s (and occasionally `shapefile`s), after the internal GDAL
+     nomenclature.  Instead, please use `raster` and `vector` here unless
+     the specific format used calls for more specific nomenclature.
+* If a variable represents a list, append `_list` to the variable name
+
+Some tools like `pylint` will suggest that variable names be capped to a certain
+length.  It is OK to have a longer variable name if it helps to clarify what it is
+and how it's used.  Short variable names can also be OK if it helps with clarity
+within its context.
 
 ##### Taskgraph
 
@@ -299,6 +315,18 @@ for later use to avoid recomputing an index.  Most InVEST models use numpy's
 saving the mask of valid pixels to an array called `valid_mask` and then using
 it later with a local operation to minimize the number of pixel-stack operations.
 
+###### Write a cython extension
+
+While `numpy` is incredibly useful and has most functions an InVEST model will
+need for most cases, some operations can really benefit from a lower-level implementation. 
+This should be a last resort, as writing and maintaining a cython extension 
+takes significantly longer to develop and is significantly harder to
+debug.  It is also, however, sometime the best way to handle lots of custom
+looping, or (more commonly) randomly walking across pixel values in a raster
+without exhausting available memory.  Talk to Rich of James if you think a cython
+extension is needed for a model before taking this on.
+
+
 ###### Iterating over raster values
 
 GDAL-compatible rasters are especially interesting because their data is laid
@@ -328,6 +356,14 @@ When operating on large numpy arrays (which is especially common with local_ops
 passed to `pygeoprocessing.raster_calculator`), numpy will throw warnings when it
 cannot perform a mathematical operation on a given pixel.  Although numpy won't
 crash in these cases, they should be treated as errors and fixed.
+
+If you are experiencing numpy warnings, it can be useful to cause numpy to raise
+them as exceptions in order to halt model execution.  This can be set by calling
+[`numpy.seterr`](https://docs.scipy.org/doc/numpy/reference/generated/numpy.seterr.html):
+
+```python
+numpy.seterr(all='raise')
+```
 
 ### The validate function
 
