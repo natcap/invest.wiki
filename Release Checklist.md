@@ -96,6 +96,113 @@ at that.
 
 ## Doing a Minor Release
 
+Minor releases are not automated, and so the release process itself still needs
+to be done by hand.
+
+This checklist assumes that you're working on the `$VERSION`
+(example: `VERSION=3.9`) release of InVEST, and so the branch `release/$VERSION`
+already exists in `natcap/invest`.
+
+1. Create an issue for this release so that you have something to commit to
+   as you do the following tasks.
+2. On your fork, pull the latest changes from `natcap/invest/release/$VERSION` and
+   create a branch (`$YOUR_BRANCH`) off of `release/$VERSION`.  Use this new
+   branch for cleaning up the release.  Specific items to check:
+
+    1. If needed, merge `master` into `release/$VERSION` and resolve any conflicts.
+    2. Verify `HISTORY.rst` is up-to-date with the latest changes being included
+       in the release.  Compare the release branch with the changes on `master`.
+       Be sure to include the release number and date in the section heading.
+    3. Check the static API docs for correctness.  `make apidocs` builds the API docs.
+    4. Verify the requirements are correct in `README_PYTHON.rst`.  These requirements
+       are listed dynamically, but just make sure that they're all presented as they
+       should be.  `python setup.py --long-description`
+    5. Make sure that the correct version of the User's Guide is referenced in
+       `Makefile`.  If there's a release branch in the User's Guide repository, be sure
+       to merge it into `master` or submit a PR for it (if a review is desired) into
+       `master`.
+
+3. When ready to test a build for your changes made above, push the changes you've made
+   to `$YOUR_BRANCH` to your fork of `natcap/invest` to trigger GitHub Actions
+   workflows.
+
+    * When the Windows binary build finishes, download the build artifact to
+      test it.  This can be done through the GitHub Actions build.
+
+         * Install the build along with ALL sample data.
+         * At a CMD prompt, do the following and ensure that there were no
+           failures or crashes during execution:
+
+           ```shell
+           cd C:\InVEST_<version>\invest-3-x86
+           ./invest-autotest.bat
+           ```
+
+           * NOTE: This uses whatever `python` is on the PATH.  Must be Python >= 2.7,
+             and must be a 32-bit build.
+           * NOTE: Use `cmd.exe` or something comarable.  Running this script in
+             PowerShell will cause it to hang and I haven't had the time to debug why.
+
+    * When the Mac binary finishes, ask a natcapper with a mac (James will happily
+      help) to do the following to test the binaries:
+
+         * Unzip and launch the application inside of `dist/` to test the models.
+         * Run the autotest script:
+
+           ```shell
+           cd scripts
+           python invest-autotest.py --cwd ../data/invest-sample0data --binary ../dist/invest/invest
+           ```
+
+4. Once things look OK locally, have one other engineer test the release.
+5. Continue work on the release branch as needed, committing against the release issue,
+   until ready to do a full release.
+6. When ready to do a full release, submit a PR from `$YOUR_BRANCH` on your fork
+   into `release/$VERSION` on `natcap/invest`.  This should hopefully only include
+   changes to the couple of files that needed to be updated for this release process.
+   Have one other engineer review it.
+7. When the release PR is merged into `release/$VERSION` and tests are passing,
+   create a GitHub Release object with the following details:
+
+    * **Tag Version**: Whatever the version number is.  Example: "3.9.0"
+    * **Target**: The release branch.  Example: `release/3.9`
+    * **Release title**: Whatever the version number is.  Example: "3.9.0"
+    * **Release body**: This can contain whatever text is helpful to mention about the
+      release.  You might consider a brief summary of high-level changes, perhaps
+      in addition to the changelog of what's in the release itself.  Note that
+      if some of `HISTORY.rst` is used, be sure to convert the RST into Markdown.
+    * **Attach binaries**: You can leave this blank.  Release assets will be created
+      and automatically uploaded to the release object once it's created.  If there
+      are extra files to attach here that are not part of the regular release
+      automation, feel free to attach them.
+    * **Pre-Release**: **Leave this unchecked.**  If this checkbox is checked, it will
+      fail to trigger the building of release binaries.
+
+    Creating the Release object will cause our various workflows to build python, Mac
+    and Windows binaries and attach them to the Release.  Artifacts will also be pushed
+    to Google Cloud Storage, but be sure to confirm that they were all successfully
+    uploaded.
+8. When the binaries have been built, upload the python artifacts to PyPI.
+
+    1. Download the binaries either from the releases bucket or from the GitHub release.
+    2. Upload the wheels to PyPI-Test.  Use `twine` for this (`python -m pip install twine`).
+
+        * `python -m twine upload <file> --repository-url="https://test.pypi.org/legacy"`
+        * Create virtual environment(s) locally to make sure that you can `pip install`
+          the packages as expected.
+        * If you can install and import the packages as expected upload the wheels to
+          PyPI using `python -m twine upload <file> --repository-url="https://upload.pypi.org/legacy/"`
+9. Communicate the release to the appropriate channels.  See the above section about
+   who that might include.
+10. Make sure that the release milestone is closed on GitHub, and that all release issues are closed.
+11. PR the release branch into `master` and, when the PR is complete, delete the release
+    branch.  Bugfix releases after this PR is merged will be based on this new minor version.
+12. When the release is complete and the release branch is merged into `master`, delete the
+    release branch.
+
+
+## Our old release checklist
+
 * Create an issue for this release so you have something to commit to as you do the following tasks.
 * On a fork:
     * Create a release branch of `natcap/invest` with the name `release/<version>`, branching off of `develop`.  Use the release branch for cleaning up the release.
