@@ -1,3 +1,92 @@
+
+# Releases
+
+The release processes below assume that the InVEST repository is using a few branches
+to separate content by when we intend to deliver software to our users.
+
+* `master` is for features or fixes (usually small in size) that should be released
+  quickly.
+* `release/*` is for features or fixes (usually larger in size, or breaking changes)
+  that are staged until the release is ready.  The `*` in the example filename would
+  be the minor version (such as `3.9` or `3.14`).
+
+## Automated Bugfix Releases
+
+InVEST uses GitHub Actions to (mostly) automatically release bugfix releases on a
+schedule.  The specific configuration for this can be found at
+`.github/workflows/auto-release-bugfix.yml`, but as of writing this, the workflow
+automates a few steps on a weekly schedule.
+
+### Check to see if there are changes to be released.
+
+There are 4 cases where a release should not be triggered:
+
+1. If the `HEAD` of `master` already points to a tag, then nothing has been
+   staged for a bugfix release since the last bugfix release, and so there is
+   nothing new to release.
+2. If there is already a release PR in progress from a prior release workflow,
+   then we assume that there is some special case being handled and we should
+   not trigger another release *even if* more changes have been merged into
+   `master` since the bugfix release PR was created.
+3. If tests are not passing on `master`, an automated release should not be
+   triggered.
+4. The latest tag on `master` does not conform to `^major.minor.bugfix$`
+   versioning (such as with alpha, beta or release candidate tags).  These
+   tags should not be used under this automated release scheme, so if we
+   do end up using these tags on `master`, then some manual release
+   management is happening that this program is not designed to handle.
+
+If none of these three cases are triggered, we start the release process.
+
+### The automated release process
+
+The release process itself automates the following steps:
+
+1. We determine the next bugfix version by incrementing the bugfix version from
+   the latest tag.  `3.9.0` becomes `3.9.1`.
+2. The latest user's guide commit SHA is fetched from the User's Guide repository
+   and updated in `Makefile`.  This is done with a python script.
+3. `HISTORY.rst` is updated so that the `Unreleased Changes` header is replaced
+   with the new bugfix version number and today's date in YYYY-MM-DD format.
+4. The changes made locally are committed to a new branch,
+   `autorelease/$BUGFIX_VERSION`, tagged with `$BUGFIX_VERSION`, and pushed
+   to the main InVEST repository.
+5. A new GitHub release is created for the tag `$BUGFIX_VERSION`, using the
+   changes noted in `HISTORY.rst` for this release (but converted to markdown).
+
+    * Note that creating the release object causes python wheels and InVEST
+      Mac and Windows binaries to be built and attached to the release object.
+
+6. A pull request is opened for the new `autorelease/$BUGFIX_VERSION` branch to
+   be merged into `master`.  The body of the PR includes instructions for what
+   to do if the PR should not be merged, and the release
+7. A new issue is created in the InVEST issue queue to remind us to upload the
+   python distributions to PyPI once the wheels are created.
+
+Note that there is some additional automation on the User's Guide repository to
+tag itself with the appropriate version when a release is done in InVEST.
+
+Once this process is complete, a few things still need to be done by hand (but could
+be automated later):
+
+1. Communicating changes to the appropriate audiences as needed:
+    1. Emailing `natcap-staff@lists.stanford.edu`
+    2. Updating the Communications Team (currently Sarah) with any changes to make
+       sure that the website and comms-managed materials are up-to-date.
+    3. On the natcap slack workspace, announce the package version update on `#softwareteam`.
+    4. Tweet the release!  Be sure to mention `@natcapproject`.
+2. Updating download links on the NatCap website.
+3. Check to make sure that any merged branches from the release have been closed/deleted.
+4. Scrub any new/open issues that have otherwise been resolved or merged into
+   the release.
+
+
+## Manual Bugfix Release
+
+If needed, we can always do a bugfix release.
+
+
+## Doing a Minor Release
 * Create an issue for this release so you have something to commit to as you do the following tasks.
 * On a fork:
     * Create a release branch of `natcap/invest` with the name `release/<version>`, branching off of `develop`.  Use the release branch for cleaning up the release.
@@ -41,7 +130,7 @@
             * `python -m twine upload <file> --repository-url="https://test.pypi.org/legacy/"`
             * Create virtual environment(s) locally to make sure you can pip install the packages as expected from these packages.
                 * `pip install --index-url https://test.pypi.org/simple/ natcap.invest`
-        * Step 2: Upload the wheels to PyPI.  
+        * Step 2: Upload the wheels to PyPI.
             * `python -m twine upload <file> --repository-url="https://upload.pypi.org/legacy/"`
     * ~~On jenkins, trigger a build of the new version from the `natcap/invest` repo.  This will put the InVEST binaries onto the InVEST releases page.~~
         * ~~SSH into dataportal and update `index.html` in `public_html/invest-releases` directory there to include the latest release version.  Files should have been copied into this directory as part of the jenkins build.~~
