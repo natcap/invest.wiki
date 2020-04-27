@@ -83,10 +83,19 @@ be automated later):
 
 ## Manual Bugfix Release
 
-If needed, we can always do a bugfix release.
+If needed, we can always do a bugfix release by hand, without the automation.  The best
+use case I can think of for this is if it becomes critical to issue a bugfix before
+the automation kicks in on its regular schedule.
+
+To do the release, follow the above steps by hand (the ones under "The
+automated release process"), and feel free to use the bugfix workflow file as a
+reference!  It seems silly to repeat here the manual steps that are already
+documented (and, presumably, functional) in the workflow file, so I'll leave it
+at that.
 
 
 ## Doing a Minor Release
+
 * Create an issue for this release so you have something to commit to as you do the following tasks.
 * On a fork:
     * Create a release branch of `natcap/invest` with the name `release/<version>`, branching off of `develop`.  Use the release branch for cleaning up the release.
