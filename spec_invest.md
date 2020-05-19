@@ -16,7 +16,8 @@ An InVEST model should:
 * Have documented functions (see [PEP 257](https://www.python.org/dev/peps/pep-0257/)).
   These can be programmatically verified with pydocstyle (`pip install pydocstyle`)
 * Use [PEP 8](https://www.python.org/dev/peps/pep-0008/) for code style where reasonable.
-  This can be programmatically validated with pycodestyle (`pip install pycodestyle`).
+  This can be programmatically validated with pycodestyle (`pip install pycodestyle`) and with
+  the RST docstring linter (`pip install flake8-rst-docstrings`).
 * Use [taskgraph](https://bitbucket.org/natcap/taskgraph) where there would be
   statistically significant gains in runtime performance for the use case of
   the model (it's better to avoid the complexity unless it helps.)
