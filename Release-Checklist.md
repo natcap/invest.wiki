@@ -189,7 +189,7 @@ already exists in `natcap/invest`.
     1. Download the binaries either from the releases bucket or from the GitHub release.
     2. Upload the wheels to PyPI-Test.  Use `twine` for this (`python -m pip install twine`).
 
-        * `python -m twine upload <file> --repository-url="https://test.pypi.org/legacy"`
+        * `python -m twine upload <file> --repository-url="https://test.pypi.org/legacy/"`
         * Create virtual environment(s) locally to make sure that you can `pip install`
           the packages as expected.
         * If you can install and import the packages as expected upload the wheels to
