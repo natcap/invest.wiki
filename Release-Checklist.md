@@ -59,9 +59,11 @@ The release process itself automates the following steps:
 
 6. A pull request is opened for the new `autorelease/$BUGFIX_VERSION` branch to
    be merged into `master`.  The body of the PR includes instructions for what
-   to do if the PR should not be merged, and the release
+   to do if the PR should not be merged, and what to do if the release should
+   be published.
 7. A new issue is created in the InVEST issue queue to remind us to upload the
    python distributions to PyPI once the wheels are created.
+   (see PyPI instructions below in "Minor Release" section)
 
 Note that there is some additional automation on the User's Guide repository to
 tag itself with the appropriate version when a release is done in InVEST.
@@ -75,7 +77,7 @@ be automated later):
        sure that the website and comms-managed materials are up-to-date.
     3. On the natcap slack workspace, announce the package version update on `#softwareteam`.
     4. Tweet the release!  Be sure to mention `@natcapproject`.
-2. Updating download links on the NatCap website.
+2. Updating download links on the NatCap website. (or check that website links updated automatically)
 3. Check to make sure that any merged branches from the release have been closed/deleted.
 4. Scrub any new/open issues that have otherwise been resolved or merged into
    the release.
