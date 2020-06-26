@@ -191,7 +191,9 @@ already exists in `natcap/invest`.
 
         * `python -m twine upload <file> --repository-url="https://test.pypi.org/legacy/"`
         * Create virtual environment(s) locally to make sure that you can `pip install`
-          the packages as expected.
+          the packages as expected: `pip install --index-url https://test.pypi.org/simple/ natcap.invest`
+          If pip tries installing other dependences but can't find them on test.pypi,
+          try adding `--extra-index-url https://pypi.org/simple` to the command.
         * If you can install and import the packages as expected upload the wheels to
           PyPI using `python -m twine upload <file> --repository-url="https://upload.pypi.org/legacy/"`
 9. Communicate the release to the appropriate channels.  See the above section about
