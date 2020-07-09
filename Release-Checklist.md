@@ -184,18 +184,16 @@ already exists in `natcap/invest`.
     and Windows binaries and attach them to the Release.  Artifacts will also be pushed
     to Google Cloud Storage, but be sure to confirm that they were all successfully
     uploaded.
-8. When the binaries have been built, upload the python artifacts to PyPI.
+8. When the binaries have been built, upload python artifacts (wheels and sdist) to PyPI.
 
     1. Download the binaries either from the releases bucket or from the GitHub release.
-    2. Upload the wheels to PyPI-Test.  Use `twine` for this (`python -m pip install twine`).
+    2. Upload the wheels to PyPI. InVEST's tests use wheels when checking model outputs,
+       so no need to use PyPI-Test unless you're suspicious of something not working.
 
-        * `python -m twine upload <file> --repository-url="https://test.pypi.org/legacy/"`
-        * Create virtual environment(s) locally to make sure that you can `pip install`
-          the packages as expected: `pip install --index-url https://test.pypi.org/simple/ natcap.invest`
-          If pip tries installing other dependences but can't find them on test.pypi,
-          try adding `--extra-index-url https://pypi.org/simple` to the command.
-        * If you can install and import the packages as expected upload the wheels to
-          PyPI using `python -m twine upload <file> --repository-url="https://upload.pypi.org/legacy/"`
+        * Use `twine` for this (`python -m pip install twine`).
+        * To upload to PyPI-test: `python -m twine upload <file> --repository-url="https://test.pypi.org/legacy/"`
+        * To upload to PyPI: `python -m twine upload <file> --repository-url="https://upload.pypi.org/legacy/"`
+
 9. Communicate the release to the appropriate channels.  See the above section about
    who that might include.
 10. Make sure that the release milestone is closed on GitHub, and that all release issues are closed.
