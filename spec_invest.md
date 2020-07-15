@@ -2,6 +2,45 @@
 
 Owner: James Douglass <jdouglass@stanford.edu>
 
+<!-- TOC Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc) -->
+
+Table of Contents
+=================
+
+   * [InVEST Model Specification and Implementation Recommendations](#invest-model-specification-and-implementation-recommendations)
+      * [Functional Requirements of an InVEST Model](#functional-requirements-of-an-invest-model)
+      * [InVEST Model Implementation Notes](#invest-model-implementation-notes)
+         * [Supported versions of Python](#supported-versions-of-python)
+         * [Where to save a model's source code](#where-to-save-a-models-source-code)
+         * [File authoring](#file-authoring)
+         * [The execute function](#the-execute-function)
+            * [The args dict](#the-args-dict)
+            * [The ARGS_SPEC](#the-args_spec)
+            * [What happens within execute()](#what-happens-within-execute)
+               * [Spatial alignment](#spatial-alignment)
+               * [Filepath management](#filepath-management)
+               * [File suffixes](#file-suffixes)
+               * [Directories within the workspace](#directories-within-the-workspace)
+               * [Temporary files](#temporary-files)
+               * [Geospatial file formats](#geospatial-file-formats)
+               * [Tabular file format: CSV](#tabular-file-format-csv)
+               * [Variable Names](#variable-names)
+               * [Taskgraph](#taskgraph)
+               * [Loops are often (but not always) slow](#loops-are-often-but-not-always-slow)
+                  * [Use comprehensions for mutating a sequence](#use-comprehensions-for-mutating-a-sequence)
+                  * [Use numpy](#use-numpy)
+                  * [Write a cython extension](#write-a-cython-extension)
+                  * [Iterating over raster values](#iterating-over-raster-values)
+            * [Handling warnings in numpy operations](#handling-warnings-in-numpy-operations)
+         * [The validate function](#the-validate-function)
+         * [Reporting progress to the user: logging](#reporting-progress-to-the-user-logging)
+            * [Usage of logging](#usage-of-logging)
+            * [Log level recommendations](#log-level-recommendations)
+         * [Managing dependencies of natcap.invest](#managing-dependencies-of-natcapinvest)
+         * [Documenting code within natcap.invest](#documenting-code-within-natcapinvest)
+            * [Docstrings](#docstrings)
+            * [Inline comments](#inline-comments)
+
 ## Functional Requirements of an InVEST Model
 
 An InVEST model should:
@@ -48,9 +87,9 @@ It's helpful if we can all agree on a few things about how InVEST models should 
 
 * Use UTF-8 file encodings where possible.
     * Use `# coding: UTF-8` at the top of your python files.
-    * The full spec for how python interprets this is in 
+    * The full spec for how python interprets this is in
       [PEP 263](https://www.python.org/dev/peps/pep-0263/)
-    * Check your editor documentation for setting this as well, in case the 
+    * Check your editor documentation for setting this as well, in case the
       above isn't recognized automatically.
 * Expand tabs to 4 spaces.
 * Line endings can be either Linux or DOS based but once they are defined in
@@ -111,11 +150,11 @@ The `args` dict passed to execute should have the following structure:
 
 #### The ARGS_SPEC
 
-All InVEST models will own a data structure with information about the model’s inputs.  
-This will be a dictionary (`ARGS_SPEC`) with the structure detailed below.  
+All InVEST models will own a data structure with information about the model’s inputs.
+This will be a dictionary (`ARGS_SPEC`) with the structure detailed below.
 The `ARGS_SPEC` will be used in a validation function, reducing the amount of work needed to properly and effectively validate model inputs.
 
-* "model_name": “Habitat Risk Assessment” (The human-readable name of the model)  
+* "model_name": “Habitat Risk Assessment” (The human-readable name of the model)
 * "module": “natcap.invest.hra” (The python-importable module name, in practice, use `__name__`)
 * "userguide_html": “habitat_risk_assessment.html” (The html page of the UG for this model, relative to the sphinx HTML build root)
 * "args_with_spatial_overlap":
@@ -235,8 +274,16 @@ For output spatial files, however, InVEST should write rasters as GeoTiffs and
 vectors as ESRI Shapefiles or geopackages[2] unless some other format makes
 sense for the domain of this model.
 
-Note that if geopackages are used for output formats, the geopackage's tables
-should also have the file suffix appended to their names.
+Here are a few other notes about working with geospatial files created within
+InVEST:
+
+* If geopackages are used for output formats, the geopackage's _tables_
+  should also have the file suffix appended.  This will help make it easier to
+  work with these layers within GIS software.
+* `local_op` functions passed to `pygeoprocessing.raster_calculator` should
+  be careful to handle (and test) for the case where a `nodata` value might
+  not be defined.  This is a valid configuration of a raster and will cause
+  errors when not handled correctly.  See #228 for more information.
 
 ##### Tabular file format: CSV
 
@@ -323,8 +370,8 @@ it later with a local operation to minimize the number of pixel-stack operations
 ###### Write a cython extension
 
 While `numpy` is incredibly useful and has most functions an InVEST model will
-need for most cases, some operations can really benefit from a lower-level implementation. 
-This should be a last resort, as writing and maintaining a cython extension 
+need for most cases, some operations can really benefit from a lower-level implementation.
+This should be a last resort, as writing and maintaining a cython extension
 takes significantly longer to develop and is significantly harder to
 debug.  It is also, however, sometime the best way to handle lots of custom
 looping, or (more commonly) randomly walking across pixel values in a raster
@@ -377,14 +424,14 @@ function with the signature `validate(args, limit_to=None)` and decorated by `@v
 called by the user interface layer to provide fast, informative feedback to the
 user when they select inputs to the model.
 
-At a minimum, the `validate` function should call:  
+At a minimum, the `validate` function should call:
 
 ```python
 validation_warnings = validation.validate(
         args, ARGS_SPEC['args'], ARGS_SPEC['args_with_spatial_overlap'])
 ```
 
-and 
+and
 
 ```python
 return validation_warnings
