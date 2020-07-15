@@ -2,6 +2,16 @@
 
 Owner: James Douglass <jdouglass@stanford.edu>
 
+While InVEST is a suite of models that each have their own requirements, it is
+helpful for us to have some shared development standards.  What is presented
+here is the current state of this evolution and will continue to be updated as
+our own understanding changes.  This guidance is not intended to be
+prescriptive or formulaic, nor can it possibly handle all of the cases that
+will come up when developing software.  But it does offer a few defaults and
+things to consider based on the use cases we have regularly encountered in our
+software development.  And if anything doesn't make sense or should be updated,
+ let's talk about it!
+
 <!-- TOC Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc) -->
 
 Table of Contents
@@ -121,7 +131,7 @@ The `args` dict passed to execute should have the following structure:
   by underscores.
 * Keys should be named sensibly according to the value, action, or option that they
   represent.  Keys should _not_ reflect how they happen to be visually represented
-  in a particular user interface.  Examples include:
+  in a particular user interface.  Examples to emulate include:
     * `landcover_raster_path`
     * `farms_vector_path`
     * `landcover_biophysical_table_path`
@@ -136,8 +146,8 @@ The `args` dict passed to execute should have the following structure:
           path.
     * `results_suffix`
         * If this parameter is included in `args`, the string provided will be
-	  appended to the end of all files (not directories) created by the model run
-	  within the workspace.
+          appended to the end of all files (not directories) created by the model run
+          within the workspace.
     * `n_workers`
         * If this parameter is included in `args`, the value provided must cast to an integer.
           Represents the number of computational workers the model's graph of tasks may use.
@@ -201,9 +211,15 @@ are mutated to a state where:
    perfectly.  Note that this will need to include some interpolation scheme
    appropriate for the inputs provided which will be context relevant to the
    model (a DEM might be linearly interpolated while a LULC might use `mode`).
+3. Inputs that must be in the same projection are warped if needed.  Most
+   models use one of the inputs as the reference projection and all other
+   inputs are warped to this.  In hydrological models, for example, the DEM
+   is used as the source of truth.  The source of truth should make sense
+   for the problem at hand.
 
-For rasters, this step is primarily handled by
-`pygeoprocessing.align_and_resize_raster_stack`.  Vector alignment is a bit
+For rasters, this step is primarily handled by a combination of
+`pygeoprocessing.align_and_resize_raster_stack` and
+`pygeoprocessing.warp_raster`.  Vector alignment is a bit
 different and varies by model according to the model's use case.  As always,
 the spatial alignment performed should be appropriate and necessary for the model.
 
@@ -213,14 +229,18 @@ InVEST models write a variety of files as their primary outputs, and so,
 regardless of the contents of the file, the model will need to decide where a
 file should be saved.  We don't have a single, great way to handle filepaths,
 so what you use will depend on your use case.  The two approaches you'll see
-most commonly are 1) a file registry object and 2) the static definition of
-filepaths according to string patterns, where the pattern is replaced by some
-string derived from user input.  Note that approach #1 is commonly used when
-the model always produces the same files (see SDR) and approach #2 is
-commonly used when the files produced depend greatly on user input
-(see Pollination).  Within approach #2, some models define patterns as
-module-level variables, and others define the paths within `execute`.  Use
-your best judgement to determine what makes sense for the model.
+most commonly are:
+
+1. A file registry object
+2. The static definition of filepaths according to string patterns, where the
+   pattern is replaced by some string derived from user input.
+
+Note that approach #1 is commonly used when the model always produces the same
+files (see SDR) and approach #2 is commonly used when the files produced depend
+greatly on user input (see Pollination).  Within approach #2, some models
+define patterns as module-level variables, and others define the paths within
+`execute`.  Use your best judgment to determine what makes sense for the
+model.
 
 ##### File suffixes
 
@@ -250,11 +270,6 @@ workspace, sometimes within the intermediate directory, sometimes in their own
 directory.   The location for each of these should make sense in the context of
 the problem being solved.
 
-For directory creation, consider using the `natcap.invest.utils` function
-`make_directories()`.  For creating temporary directories, consider using
-`tempfile.mkdtemp()` with some of the optional arguments to clarify the purpose
-and parent folder of the new directory.
-
 ##### Temporary files
 
 When processing large datasets in a memory-efficient way, it is sometimes
@@ -265,34 +280,44 @@ the files are not intended for public consumption, these files should be
 removed before the model run completes.  If a temporary file is intended for
 public consumption, it might be better suited as a non-temporary file.
 
+For directory creation, consider using the `natcap.invest.utils` function
+`make_directories()`.  For creating temporary directories, consider using
+`tempfile.mkdtemp()` with some of the optional arguments to clarify the purpose
+and parent folder of the new directory.
+
+Consider removing temporary files when they are no longer needed.
+
 ##### Geospatial file formats
 
 InVEST models should support reading any raster and vector format supported by
 whichever version of GDAL InVEST is built against.
 
 For output spatial files, however, InVEST should write rasters as GeoTiffs and
-vectors as ESRI Shapefiles or geopackages[2] unless some other format makes
+vectors as ESRI Shapefiles or geopackages unless some other format makes
 sense for the domain of this model.
 
 Here are a few other notes about working with geospatial files created within
 InVEST:
 
 * If geopackages are used for output formats, the geopackage's _tables_
-  should also have the file suffix appended.  This will help make it easier to
-  work with these layers within GIS software.
+  should also have the file suffix appended.  This makes it easier to
+  work with these layers in GIS software.
 * `local_op` functions passed to `pygeoprocessing.raster_calculator` should
-  be careful to handle (and test) for the case where a `nodata` value might
+  be careful to handle (and test) the case where a `nodata` value might
   not be defined.  This is a valid configuration of a raster and will cause
-  errors when not handled correctly.  See #228 for more information.
+  errors when not handled correctly.
+  See [#228](https://github.com/natcap/invest/issues/228) for more information.
 
 ##### Tabular file format: CSV
 
-InVEST models should read and write CSV files when a table is needed.  Pandas
-is great for this (use this if possible).  If needed, the python stdlib csv
-module can be useful, especially for handling nonstandard table layouts.
+InVEST models should read and write CSV files when a table is needed.
+`utils.build_lookup_from_csv` is helpful and can handle a variety of edge
+cases.  Pandas is also great and should be used if possible the `utils`
+function is unsuitable.
 
-Be forewarned, however, that the csv module's support for unicode strings is
-severely lacking.  Use Pandas if possible.
+If needed, the python stdlib `csv` module can be useful, especially for handling
+nonstandard table layouts. Be forewarned, however, that the `csv` module's
+support for unicode strings is severely lacking.  Prefer `pandas` if possible.
 
 ##### Variable Names
 
@@ -318,7 +343,8 @@ pygeoprocessing.  Some examples of this include:
 Some tools like `pylint` will suggest that variable names be capped to a certain
 length.  It is OK to have a longer variable name if it helps to clarify what it is
 and how it's used.  Short variable names can also be OK if it helps with clarity
-within its context.
+within its context.  We're trying to make maintainable software, not adhere to
+pylint's arbitrary rules.
 
 ##### Taskgraph
 
@@ -339,15 +365,14 @@ Specific suggestions about taskgraph are:
 
 * Taskgraph requires a directory parameter for where it should store
   information about the tasks it has already computed ("work tokens").  This
-  should be a directory within the user's workspace.
+  should be a directory within `args['workspace_dir']`.
 
 ##### Loops are often (but not always) slow
 
-In Python, loops incur a significant amount of overhead relative to the
-equivalent iteration in C.  While this overhead is near-trivial for limited
-iteration, this overhead becomes noticeable when iterating over,
-say, all the pixels within a raster.  Here are a couple suggestions for
-improving the speed of iteration:
+In Python, loops incur nontrivial overhead relative to the equivalent iteration
+in C.  While this overhead is inconsequential for limited iteration, it
+becomes noticeable when iterating over, say, all the pixels within a raster.
+Here are a couple suggestions for improving the speed of iteration:
 
 ###### Use comprehensions for mutating a sequence
 
@@ -355,7 +380,12 @@ Python's comprehension notation is often a compact way to represent an
 operation that produces either a list or a generator.  Comprehensions are
 typically about 30% faster than for-loops.
 
-###### Use numpy
+Note that comprehensions themselves, while often used within a list, can be
+used to create generators instead.  Using a generator in this context
+would eliminate the need to create a copy of the original data structure in
+memory.
+
+###### Use `numpy`
 
 If your data is already stored in a numpy array, try to use numpy's library of
 operations to index into and manipulate arrays.  This is often several orders
@@ -369,15 +399,14 @@ it later with a local operation to minimize the number of pixel-stack operations
 
 ###### Write a cython extension
 
-While `numpy` is incredibly useful and has most functions an InVEST model will
+While `numpy` is incredibly useful and has most of the functions an InVEST model will
 need for most cases, some operations can really benefit from a lower-level implementation.
 This should be a last resort, as writing and maintaining a cython extension
 takes significantly longer to develop and is significantly harder to
-debug.  It is also, however, sometime the best way to handle lots of custom
+debug.  It is also, however, sometimes the best way to handle lots of custom
 looping, or (more commonly) randomly walking across pixel values in a raster
 without exhausting available memory.  Talk to Rich of James if you think a cython
-extension is needed for a model before taking this on.
-
+extension is needed before taking this on.
 
 ###### Iterating over raster values
 
@@ -419,10 +448,11 @@ numpy.seterr(all='raise')
 
 ### The validate function
 
-In the same python module as the `execute(args)` function, there should also be a
-function with the signature `validate(args, limit_to=None)` and decorated by `@validation.invest_validator`.  This function is
-called by the user interface layer to provide fast, informative feedback to the
-user when they select inputs to the model.
+In the same python module as the `execute(args)` function, there should also be
+a function with the signature `validate(args, limit_to=None)` and decorated by
+`@validation.invest_validator`.  This function is called by the user interface
+layer (and often by `execute` as well) to provide fast, informative feedback to
+the user when they select inputs to the model.
 
 At a minimum, the `validate` function should call:
 
@@ -513,11 +543,11 @@ Unfortunately, adopting new dependencies can be costly:
 * There are sometimes conflicts between packages.  Sometimes this is merely a
   namespace issue, sometimes these conflicts can cause serious application
   crashes.
-	* Real-world example of this: the interplay between the python package
-	  Shapely and the OGR library, both of which are compiled against the C++ library
-	  GEOS, used for geometric operations.  The C++ library that each was compiled
-	  against was compiled with slightly different flags, leading to a hard crash
-	  under certain circumstances.  See [this github issue](https://github.com/Toblerity/Shapely/issues/260) for how things shook out.
+        * Real-world example of this: the interplay between the python package
+          Shapely and the GDAL/OGR library, both of which are compiled against the C++ library
+          GEOS, used for geometric operations.  The C++ library that each was compiled
+          against was compiled with slightly different flags, leading to a hard crash
+          under certain circumstances.  See [this github issue](https://github.com/Toblerity/Shapely/issues/260) for how things shook out.
 * Software libraries are developed under myriad different licenses, which makes
   distribution tricky and, in some cases ([as with the GPL](http://www.ifross.org/en/what-obligations-are-involved-distributing-software-licensed-under-gplv2)), could add a variety
   of legal liabilities to The Natural Capital Project.
