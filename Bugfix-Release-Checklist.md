@@ -28,11 +28,13 @@ $ ./scripts/release-1-initialize.sh <version>
 
 <details>
 <summary>Alt: Manual Steps</summary>
+
 - [ ] Edit `HISTORY.rst` for release
   - [ ] Update the version string
   - [ ] Add today's date
   - [ ] Leave the "Unreleased Changes" section commented out for later
 - [ ] Update `Makefile` so that the UG rev matches the latest on UG `master`.
+
 </details>
 
 
@@ -51,12 +53,14 @@ $ ./scripts/release-2-commit.sh <version>
 
 <details>
 <summary>Alt: Manual Steps</summary>
+
 - [ ] Create, check out a new branch `autorelease/<version>`
   - Special-case branch that we can push to on `natcap/invest`
 - [ ] Stage the edited local files for commit
 - [ ] Commit the edited local files
 - [ ] Tag the commit with the release version
 - [ ] Push the new branch and tag to the target repository.
+
 </details>
 
 
@@ -82,6 +86,7 @@ $ ./scripts/release-3-publish.sh <version>
 
 <details>
 <summary>Alt: Manual Steps</summary>
+
 - [ ] Download release artifacts
   - [ ] InVEST sample data (complete archive)
   - [ ] InVEST Windows Installer
@@ -91,6 +96,7 @@ $ ./scripts/release-3-publish.sh <version>
   - [ ] `natcap.invest` source distribution
 - [ ] Create a release object on the target github repo
   - [ ] Use notes in `HISTORY.rst` for this release, converted to markdown
+
   <details>
   <summary>Script for pandoc/sed conversion</summary>
 
@@ -100,6 +106,7 @@ $ ./scripts/release-3-publish.sh <version>
   ```
 
   </details>
+
   - [ ] Attach the release artifacts to the release objects
 - [ ] Create a pull request from `autorelease/<version> into `master`
 - [ ] Use `twine` to upload python distributions to PyPI.
@@ -112,6 +119,7 @@ there is a delay.
 
 TODO: finish this.
 
+</details>
 </details>
 
 ## Release cleanup

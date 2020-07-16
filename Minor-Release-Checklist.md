@@ -166,4 +166,8 @@ it makes sense to communicate changes to each channel.
 * Tweet the release, mention `@natcapproject`
 * Post to the forums
 
+## Celebrate!
+
+Do _something_ fun!
+
 :sunglasses:
