@@ -143,4 +143,27 @@ When binaries finish uploading:
 - [ ] Attach the release artifacts to the release objects
 - [ ] Use `twine` to upload python distributions to PyPI.
 
+## Release cleanup
 
+**Goal:** Tidy up the repository after the release.
+
+- [ ] PR the `release/<version>` branch into `master`
+- [ ] Delete the `release/<version>` release
+- [ ] Create a new branch for the next minor release if needed
+- [ ] Scrub any unresolved issues included in the release
+
+## Communicate any changes needed
+
+**Goal:** Inform people of the new release if it makes sense to do so.
+
+Consider the following common items, and use your best judgement about whether
+it makes sense to communicate changes to each channel.
+
+* Emailing `natcap-staff@lists.stanford.edu`
+* Updating the Communications Team (currently Sarah) with any big changes so she
+  can update website content and comms materials as needed.
+* Announce the release on #softwareteam on our slack workspace
+* Tweet the release, mention `@natcapproject`
+* Post to the forums
+
+:sunglasses:
