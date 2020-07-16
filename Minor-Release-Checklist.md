@@ -23,15 +23,15 @@ To be executed by the Release Manager when we decide to do the minor release.
 
 - [ ] Create an issue for this release on `natcap/invest`
 - [ ] On your fork:
-        - [ ] Pull the latest changes from `release/<version>` upstream
-        - [ ] create a new branch based off of `release/<version>` for these changes
+  - [ ] Pull the latest changes from `release/<version>` upstream
+  - [ ] create a new branch based off of `release/<version>` for these changes
 - [ ] Commit changes needed for the release
-        - [ ] Edit `HISTORY.rst` for release
-                - [ ] Update the version string
-                - [ ] Add today's date
-        - [ ] Update `Makefile` so that the UG rev is correct for the minor release
-        - [ ] Verify API docs for correctness (`make apidocs`)
-        - [ ] Verify requirements are correct in `python setup.py --long-description` (generated from `README_PYTHON.rst`
+  - [ ] Edit `HISTORY.rst` for release
+    - [ ] Update the version string
+    - [ ] Add today's date
+  - [ ] Update `Makefile` so that the UG rev is correct for the minor release
+  - [ ] Verify API docs for correctness (`make apidocs`)
+  - [ ] Verify requirements are correct in `python setup.py --long-description` (generated from `README_PYTHON.rst`
 - [ ] Push your new branch to your fork to trigger builds.
 
 Note that as additional changes are needed in preparation for the release, they
@@ -62,8 +62,8 @@ been built.
 - [ ] Download the windows installer
 - [ ] Install the build and ALL sample data
 - [ ] Run the `invest-autotest` script and verify no crashes.
-        * Uses python on `PATH`; Python must be >= 2.7 AND a 32-bit build.
-        * Use `cmd.exe`.  Running in powershell will hang.
+  * Uses python on `PATH`; Python must be >= 2.7 AND a 32-bit build.
+  * Use `cmd.exe`.  Running in powershell will hang.
 
 <details>
 <summary>Script for launching `invest-autotest`
@@ -116,17 +116,17 @@ Continue to make any changes if necessary.
 To be executed by the Release Manager when binaries are ready for release.
 
 - [ ] Create a release object on the target github repo
-        - [ ] Use notes in `HISTORY.rst` for this release, converted to markdown
-           <details>
-           <summary>Script for pandoc/sed conversion</summary>
+  - [ ] Use notes in `HISTORY.rst` for this release, converted to markdown
+  <details>
+  <summary>Script for pandoc/sed conversion</summary>
 
-              ```shell
-              # Requires Pandoc, sed
-              $ ./ci/release/build-release-text-from-history.sh <version>
-              ```
+  ```shell
+  # Requires Pandoc, sed
+  $ ./ci/release/build-release-text-from-history.sh <version>
+  ```
 
-           </details>
-        - [ ] Use the `release/3.9` branch as the target.
+  </details>
+  - [ ] Use the `release/3.9` branch as the target.
 
 When the release object is created, `release/3.9` will be tagged and the tag
 will be pushed.  Binaries will be created and uploaded to GCS in response.
@@ -134,12 +134,12 @@ will be pushed.  Binaries will be created and uploaded to GCS in response.
 When binaries finish uploading:
 
 - [ ] Download release artifacts
-        - [ ] InVEST sample data (complete archive)
-        - [ ] InVEST Windows Installer
-        - [ ] InVEST Mac binaries archive
-        - [ ] InVEST User's Guide archive
-        - [ ] `natcap.invest` binary distributions
-        - [ ] `natcap.invest` source distribution
+  - [ ] InVEST sample data (complete archive)
+  - [ ] InVEST Windows Installer
+  - [ ] InVEST Mac binaries archive
+  - [ ] InVEST User's Guide archive
+  - [ ] `natcap.invest` binary distributions
+  - [ ] `natcap.invest` source distribution
 - [ ] Attach the release artifacts to the release objects
 - [ ] Use `twine` to upload python distributions to PyPI.
 
