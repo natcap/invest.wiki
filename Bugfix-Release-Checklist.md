@@ -1,0 +1,137 @@
+# Bugfix Release Checklist
+
+This checklist is meant to ensure that we accomplish the required steps when
+doing a release.  It is _not_ meant to make decisions for us.
+
+## Pre-Release: Should a release happen?
+
+**Goal:** Determine whether a release should happen at this time.
+
+Consider these questions as a group to come to a decision.
+
+- Are there unreleased changes on `master`?
+- Is there a critical bugfix to distribute to users?
+- Are tests passing on `master`?
+- Are there any bugfix PRs that are about to be merged that should be
+  included in the release?
+- Is there already an outstanding, unfinished bugfix release?
+
+## Prepare changes for release
+
+**Goal:** Make local updates to the `invest` repository for the release
+
+To be executed by the Release Manager when we decide to do a bugfix release.
+
+```shell
+$ ./scripts/release-1-initialize.sh <version>
+```
+
+<details>
+<summary>Alt: Manual Steps</summary>
+- [ ] Edit `HISTORY.rst` for release
+        - [ ] Update the version string
+        - [ ] Add today's date
+        - [ ] Leave the "Unreleased Changes" section commented out for later
+- [ ] Update `Makefile` so that the UG rev matches the latest on UG `master`.
+</details>
+
+
+## Commit changes for release
+
+**Goal:** Commit local updates
+
+To be executed by the Release Manager when local changes have been prepared.
+
+For a bugfix release, this will usually be based off of the latest changes
+on `master`.
+
+```shell
+$ ./scripts/release-2-commit.sh <version>
+```
+
+<details>
+<summary>Alt: Manual Steps</summary>
+- [ ] Create, check out a new branch `autorelease/<version>`
+        - Special-case branch that we can push to on `natcap/invest`
+- [ ] Stage the edited local files for commit
+- [ ] Commit the edited local files
+- [ ] Tag the commit with the release version
+- [ ] Push the new branch and tag to the target repository.
+</details>
+
+
+## Wait for builds to complete
+
+On push, github actions will run tests and build artifacts.  If needed, re-run
+actions jobs and/or make changes to the release.  Artifacts are pushed to GCS
+and also saved to GH Actions.
+
+Proceed when:
+- [ ] All binary artifacts created without error
+- [ ] Binary artifacts uploaded to GCS without error
+
+## Publish the release
+
+**Goal:** Make the release available to the world.
+
+To be executed by the Release Manager when binaries are ready for release.
+
+```shell
+$ ./scripts/release-3-publish.sh <version>
+```
+
+<details>
+<summary>Alt: Manual Steps</summary>
+- [ ] Download release artifacts
+        - [ ] InVEST sample data (complete archive)
+        - [ ] InVEST Windows Installer
+        - [ ] InVEST Mac binaries archive
+        - [ ] InVEST User's Guide archive
+        - [ ] `natcap.invest` binary distributions
+        - [ ] `natcap.invest` source distribution
+- [ ] Create a release object on the target github repo
+        - [ ] Use notes in `HISTORY.rst` for this release, converted to markdown
+           <details>
+           <summary>Script for pandoc/sed conversion</summary>
+
+              ```shell
+              # Requires Pandoc, sed
+              $ ./ci/release/build-release-text-from-history.sh <version>
+              ```
+
+           </details>
+        - [ ] Attach the release artifacts to the release objects
+- [ ] Create a pull request from `autorelease/<version> into `master`
+- [ ] Use `twine` to upload python distributions to PyPI.
+
+**NOTE:** The natcap website will update download links automatically, but
+there is a delay.
+
+<details>
+<summary>Updating InVEST download links on the NatCap website immediately</summary>
+
+TODO: finish this.
+
+</details>
+
+## Release cleanup
+
+**Goal:** Tidy up the repository after the release.
+
+- [ ] Delete branch `autorelease/<version>` after the release PR is merged
+- [ ] Scrub any resolved issues included in the release
+- [ ]
+
+## Communicate any changes needed
+
+**Goal:** Inform people of the new release if it makes sense to do so.
+
+Consider the following common items, and use your best judgement about whether
+it makes sense to communicate changes to each channel.
+
+* Emailing `natcap-staff@lists.stanford.edu`
+* Updating the Communications Team (currently Sarah) with any big changes so she
+  can update website content and comms materials as needed.
+* Announce the release on #softwareteam on our slack workspace
+* Tweet the release, mention `@natcapproject`
+* Post to the forums

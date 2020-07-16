@@ -204,7 +204,7 @@ already exists in `natcap/invest`.
 
 
 ## Our old release checklist
-
+<details>
 * Create an issue for this release so you have something to commit to as you do the following tasks.
 * On a fork:
     * Create a release branch of `natcap/invest` with the name `release/<version>`, branching off of `develop`.  Use the release branch for cleaning up the release.
@@ -263,3 +263,4 @@ already exists in `natcap/invest`.
     * Tweet it!  And be sure to mention `@natcapproject`.
     * Close all merged branches: https://bitbucket.org/natcap/invest/branches/?status=merged
     * Scrub any new/open issues that have otherwise been resolved/merged in the release: https://bitbucket.org/natcap/invest/issues?status=new&status=open
+</details>
