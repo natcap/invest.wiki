@@ -120,7 +120,6 @@ TODO: finish this.
 
 - [ ] Delete branch `autorelease/<version>` after the release PR is merged
 - [ ] Scrub any resolved issues included in the release
-- [ ]
 
 ## Communicate any changes needed
 
