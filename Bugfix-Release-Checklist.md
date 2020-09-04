@@ -117,7 +117,7 @@ $ ./scripts/release-3-publish.sh <version>
 
   - [ ] Attach the downloaded release artifact to the release objects
 - [ ] Create a pull request from `autorelease/<version>` into `main`
-- [ ] Use `twine` to upload python distributions to PyPI.
+- [ ] Use [`twine`](https://twine.readthedocs.io/en/latest/) to upload python distributions to PyPI.
   <details>
   <summary>Example of twine usage</summary>
 
