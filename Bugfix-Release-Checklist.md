@@ -22,6 +22,9 @@ Consider these questions as a group to come to a decision.
 
 To be executed by the Release Manager when we decide to do a bugfix release.
 
+This should be done on the appropriate branch to be released.  Under
+most circumstances, this will be `main`.
+
 ```shell
 $ git checkout main
 $ git pull main
