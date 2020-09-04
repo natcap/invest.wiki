@@ -85,6 +85,8 @@ Proceed when:
 
 To be executed by the Release Manager when binaries are ready for release.
 
+**NOTE:** This script requires `gsutil`, `hub`, `twine` and `pandoc` to be installed and configured in order to work.
+
 ```shell
 $ ./scripts/release-3-publish.sh <version>
 ```
@@ -122,7 +124,7 @@ there is a delay.
 <details>
 <summary>Updating InVEST download links on the NatCap website immediately</summary>
 
-TODO: finish this.
+TODO: finish this.  Waiting on https://github.com/natcap/invest/issues/49
 
 </details>
 </details>
