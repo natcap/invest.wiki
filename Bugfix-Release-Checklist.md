@@ -101,7 +101,7 @@ $ ./scripts/release-3-publish.sh <version>
   - [ ] InVEST User's Guide archive
   - [ ] `natcap.invest` binary distributions
   - [ ] `natcap.invest` source distribution
-- [ ] Create a release object on the target github repo using the tag for the `<version>` we're releasing.
+- [ ] [Create a release object](https://github.com/natcap/invest/releases/new) on the target github repo using the tag for the `<version>` we're releasing.  Use the `<version>` as the release name.
   - [ ] Use notes in `HISTORY.rst` for this release, converted to markdown
 
   <details>
