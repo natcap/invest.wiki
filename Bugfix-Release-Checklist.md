@@ -95,6 +95,7 @@ $ ./scripts/release-3-publish.sh <version>
 <summary>Alt: Manual Steps</summary>
 
 - [ ] Download release artifacts
+  * **NOTE:** If downloading from GitHub Actions, artifacts downloaded are zipped into a containing zipfile and must be unzipped first.
   - [ ] InVEST sample data (complete archive)
   - [ ] InVEST Windows Installer
   - [ ] InVEST Mac binaries archive
@@ -114,7 +115,7 @@ $ ./scripts/release-3-publish.sh <version>
 
   </details>
 
-  - [ ] Attach the downloaded release artifacts to the release objects
+  - [ ] Attach the downloaded release artifact to the release objects
 - [ ] Create a pull request from `autorelease/<version> into `main`
 - [ ] Use `twine` to upload python distributions to PyPI.
 
