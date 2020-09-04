@@ -23,7 +23,7 @@ Consider these questions as a group to come to a decision.
 To be executed by the Release Manager when we decide to do a bugfix release.
 
 ```shell
-$ ./scripts/release-1-initialize.sh <version>
+$ ./scripts/release-1-initiate.sh <version>
 ```
 
 <details>
