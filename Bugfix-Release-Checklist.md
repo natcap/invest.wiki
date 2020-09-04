@@ -101,7 +101,7 @@ $ ./scripts/release-3-publish.sh <version>
   - [ ] InVEST User's Guide archive
   - [ ] `natcap.invest` binary distributions
   - [ ] `natcap.invest` source distribution
-- [ ] Create a release object on the target github repo
+- [ ] Create a release object on the target github repo using the tag for the `<version>` we're releasing.
   - [ ] Use notes in `HISTORY.rst` for this release, converted to markdown
 
   <details>
@@ -114,7 +114,7 @@ $ ./scripts/release-3-publish.sh <version>
 
   </details>
 
-  - [ ] Attach the release artifacts to the release objects
+  - [ ] Attach the downloaded release artifacts to the release objects
 - [ ] Create a pull request from `autorelease/<version> into `main`
 - [ ] Use `twine` to upload python distributions to PyPI.
 
