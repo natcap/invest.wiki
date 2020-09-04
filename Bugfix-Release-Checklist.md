@@ -9,9 +9,9 @@ doing a release.  It is _not_ meant to make decisions for us.
 
 Consider these questions as a group to come to a decision.
 
-- Are there unreleased changes on `master`?
+- Are there unreleased changes on `main`?
 - Is there a critical bugfix to distribute to users?
-- Are tests passing on `master`?
+- Are tests passing on `main`?
 - Are there any bugfix PRs that are about to be merged that should be
   included in the release?
 - Is there already an outstanding, unfinished bugfix release?
@@ -23,6 +23,8 @@ Consider these questions as a group to come to a decision.
 To be executed by the Release Manager when we decide to do a bugfix release.
 
 ```shell
+$ git checkout main
+$ git pull main
 $ ./scripts/release-1-initiate.sh <version>
 ```
 
@@ -33,7 +35,7 @@ $ ./scripts/release-1-initiate.sh <version>
   - [ ] Update the version string
   - [ ] Add today's date
   - [ ] Leave the "Unreleased Changes" section commented out for later
-- [ ] Update `Makefile` so that the UG rev matches the latest on UG `master`.
+- [ ] Update `Makefile` so that the UG rev matches the latest on UG `main`.
 
 </details>
 
@@ -45,7 +47,7 @@ $ ./scripts/release-1-initiate.sh <version>
 To be executed by the Release Manager when local changes have been prepared.
 
 For a bugfix release, this will usually be based off of the latest changes
-on `master`.
+on `main`.
 
 ```shell
 $ ./scripts/release-2-commit.sh <version>
@@ -108,7 +110,7 @@ $ ./scripts/release-3-publish.sh <version>
   </details>
 
   - [ ] Attach the release artifacts to the release objects
-- [ ] Create a pull request from `autorelease/<version> into `master`
+- [ ] Create a pull request from `autorelease/<version> into `main`
 - [ ] Use `twine` to upload python distributions to PyPI.
 
 **NOTE:** The natcap website will update download links automatically, but
