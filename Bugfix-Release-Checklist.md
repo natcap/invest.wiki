@@ -85,7 +85,7 @@ Proceed when:
 
 To be executed by the Release Manager when binaries are ready for release.
 
-**NOTE:** This script requires `gsutil`, `hub`, `twine` and `pandoc` to be installed and configured in order to work.
+**NOTE:** This script requires `gsutil`, `hub`, `twine` and `pandoc` to be installed and configured in order to work. Running through the steps by hand is often easier.
 
 ```shell
 $ ./scripts/release-3-publish.sh <version>
