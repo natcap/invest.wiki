@@ -105,19 +105,28 @@ $ ./scripts/release-3-publish.sh <version>
 - [ ] [Create a release object](https://github.com/natcap/invest/releases/new) on the target github repo using the tag for the `<version>` we're releasing.  Use the `<version>` as the release name.
   - [ ] Use notes in `HISTORY.rst` for this release, converted to markdown
 
+    <details>
+    <summary>Script for pandoc/sed conversion</summary>
+
+    ```shell
+    # Requires Pandoc, sed
+    $ ./ci/release/build-release-text-from-history.sh <version>
+    ```
+
+    </details>
+
+  - [ ] Attach the downloaded release artifact to the release objects
+- [ ] Create a pull request from `autorelease/<version>` into `main`
+- [ ] Use `twine` to upload python distributions to PyPI.
   <details>
-  <summary>Script for pandoc/sed conversion</summary>
+  <summary>Example of twine usage</summary>
 
   ```shell
-  # Requires Pandoc, sed
-  $ ./ci/release/build-release-text-from-history.sh <version>
+  # Requires twine, `pip install twine`
+  $ python -m twine upload dist/natcap.invest.*.*
   ```
 
   </details>
-
-  - [ ] Attach the downloaded release artifact to the release objects
-- [ ] Create a pull request from `autorelease/<version> into `main`
-- [ ] Use `twine` to upload python distributions to PyPI.
 
 **NOTE:** The natcap website will update download links automatically, but
 there is a delay.
