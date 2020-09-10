@@ -16,6 +16,16 @@ Consider these questions as a group to come to a decision.
   included in the release?
 - Is there already an outstanding, unfinished bugfix release?
 
+## Run `invest-autotest` on the latest dev build
+
+Before going through with the release process, make sure that the Windows
+binaries work as expected by running through the `invest-autotest.bat` script
+from a fully-installed (with sample data!) copy of the latest dev build
+from the branch we're releasing.
+
+This is to make sure we aren't releasing any changes that in advertently break
+the user experience of running models through the UI.
+
 ## Prepare changes for release
 
 **Goal:** Make local updates to the `invest` repository for the release
