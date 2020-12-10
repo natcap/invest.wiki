@@ -126,6 +126,7 @@ To be executed by the Release Manager when binaries are ready for release.
   ```
 
   </details>
+  
   - [ ] Use the `release/<version>` branch as the target.
 
 When the release object is created, `release/<version>` will be tagged and the tag
