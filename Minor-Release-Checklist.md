@@ -11,7 +11,7 @@ Consider these questions as the group comes to a decision.
 
 - Are all issues on the release milestone resolved?
 - Are there any issues on the release milestone that no longer make sense?
-- Have the latest changes from `master` been merged into this release branch?
+- Have the latest changes from `main` been merged into this release branch?
 - Are there any known outstanding issues (tracked or untracked)?
 - Are there any outstanding PRs against `release/<version>`?
 
@@ -62,7 +62,7 @@ been built.
 - [ ] Download the windows installer
 - [ ] Install the build and ALL sample data
 - [ ] Run the `invest-autotest` script and verify no crashes.
-  * Uses python on `PATH`; Python must be >= 2.7 AND a 32-bit build.
+  * Uses python on `PATH`; Python must be >= 2.7 AND a 64-bit build.
   * Use `cmd.exe`.  Running in powershell will hang.
 
 <details>
@@ -126,9 +126,9 @@ To be executed by the Release Manager when binaries are ready for release.
   ```
 
   </details>
-  - [ ] Use the `release/3.9` branch as the target.
+  - [ ] Use the `release/<version>` branch as the target.
 
-When the release object is created, `release/3.9` will be tagged and the tag
+When the release object is created, `release/<version>` will be tagged and the tag
 will be pushed.  Binaries will be created and uploaded to GCS in response.
 
 When binaries finish uploading:
@@ -147,8 +147,8 @@ When binaries finish uploading:
 
 **Goal:** Tidy up the repository after the release.
 
-- [ ] PR the `release/<version>` branch into `master`
-- [ ] Delete the `release/<version>` release
+- [ ] PR the `release/<version>` branch into `main`
+- [ ] Delete the `release/<version>` release branch
 - [ ] Create a new branch for the next minor release if needed
 - [ ] Scrub any unresolved issues included in the release
 
