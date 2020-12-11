@@ -62,7 +62,7 @@ been built.
 - [ ] Download the windows installer
 - [ ] Install the build and ALL sample data
 - [ ] Run the `invest-autotest` script and verify no crashes.
-  * Uses python on `PATH`; Python must be >= 2.7 AND a 64-bit build.
+  * Uses python on `PATH`; Python must be >= 3.7 AND a 64-bit build.
   * Use `cmd.exe`.  Running in powershell will hang.
 
 <details>
