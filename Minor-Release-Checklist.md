@@ -29,9 +29,10 @@ To be executed by the Release Manager when we decide to do the minor release.
   - [ ] Edit `HISTORY.rst` for release
     - [ ] Update the version string
     - [ ] Add today's date
-  - [ ] Update `Makefile` so that the UG rev is correct for the minor release
+  - [ ] Update `Makefile` so that the UG, sample data, and test data revisions are correct for the minor release
   - [ ] Verify API docs for correctness (`make apidocs`)
   - [ ] Verify requirements are correct in `python setup.py --long-description` (generated from `README_PYTHON.rst`
+  - [ ] Verify the [InVEST JSON download link handler](https://github.com/natcap/invest-download-links) naming conventions math the generated InVEST release artifacts
 - [ ] Push your new branch to your fork to trigger builds.
 
 Note that as additional changes are needed in preparation for the release, they
@@ -77,9 +78,9 @@ cd C:\InVEST_<version>\invest-3-x86
 
 ### Test the Mac binary
 
-Must be done by a natcapper with a mac.  James is happy to help :)
+Must be done by a natcapper with a mac.  James and Emily are happy to help :)
 
-- [ ] Download and unzip the mac binaries
+- [ ] Download and install the mac binaries
 - [ ] Run the autotest script using the unzipped binaries
 
 <details>
