@@ -45,7 +45,7 @@ The `codesign` binary may require XCode developer tools.
 4. Execute the following command to re-sign the binary:
 
    ```
-   codesign --force --verbose --sign "Stanford University" <path to InVEST DMG>
+   codesign --force --timestamp --verbose --sign "Stanford University" <path to InVEST DMG>
    ```
 
    The `--force` is needed to overwrite the existing signature.
