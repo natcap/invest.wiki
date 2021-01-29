@@ -18,13 +18,16 @@ When a certificate is revoked (as it was in January, 2021), the revocation will 
 
 1. Download the current certificate (`.pfx` or `.p12`) and retrieve the password.
 2. Download the InVEST installer to sign
-3. Execute the following `signtool.exe` call to re-sign the binary:
+3. Execute the following `signtool.exe` calls to re-sign and re-timestamp the binary:
 
    ```
    signtool.exe sign /f "<path to certificate>" /p "<certificate password>" <path to InVEST installer>
+   signtool.exe timestamp -t http://timestamp.sectigo.com <path to InVEST installer>
    ```
 
    For me, `signtool.exe` is located at `C:\Program Files (x86)\Windows Kits\10\App Certification\signtool.exe`.  If that doesn't work for you, try running a `find "C:\Program Files (x86)" -name "signtool.exe"`, as the binary might have moved.
+
+   See [this help page](https://comodosslstore.com/resources/how-to-avoid-code-signing-certificate-expired-issues/) about why timestamping matters.
 4. Upload the re-signed installer file to the target distribution locations:
    * Google Cloud
    * The Github Release for this version
