@@ -13,3 +13,4 @@
   - [Bugfix Release Checklist](./Bugfix-Release-Checklist)
   - [Minor Release Checklist](./Minor-Release-Checklist)
 - [Deprecation Checklist](./deprecation_checklist)
+- [Code Signing (and Re-Signing)](./Code-Signing-InVEST-Installation-Media)
