@@ -1,0 +1,54 @@
+# Codesigning InVEST Installation Media
+
+## Which InVEST Versions are Signed
+
+* InVEST Windows Installers version 3.8.0 and later
+* InVEST DMGs version for 3.9.0 and later
+
+## The initial signature
+
+Assuming everything is working, installers and disk images on the main `natcap/invest` repository are all automatically signed as a part of the regular Github Actions binary build workflows.
+
+
+## If a certificate is revoked
+
+When a certificate is revoked (as it was in January, 2021), the revocation will also prevent Gatekeeper (Mac OS) and SmartScreen (Windows) from opening the installers.  The only known way around this is to re-sign the installation media.
+
+### Re-Signing on Windows
+
+1. Download the current certificate (`.pfx` or `.p12`) and retrieve the password.
+2. Download the InVEST installer to sign
+3. Execute the following `signtool.exe` call to re-sign the binary:
+
+   ```
+   signtool.exe sign /f "<path to certificate>" /p "<certificate password>" <path to InVEST installer>
+   ```
+
+   For me, `signtool.exe` is located at `C:\Program Files (x86)\Windows Kits\10\App Certification\signtool.exe`.  If that doesn't work for you, try running a `find "C:\Program Files (x86)" -name "signtool.exe"`, as the binary might have moved.
+4. Upload the re-signed installer file to the target distribution locations:
+   * Google Cloud
+   * The Github Release for this version
+5. Repeat for each affected version of InVEST
+
+
+
+### Re-Signing on Mac
+
+The `codesign` binary may require XCode developer tools.
+
+1. Download the `.pfx` or `.p12` certificate file and retrieve the certificate password
+2. Double-click the certificate to install it to your local key store.  You'll need to enter the certificate password to do so.  The key will be identified in your key store as `"Stanford University"`
+3. Download the InVEST DMG to sign.
+4. Execute the following command to re-sign the binary:
+
+   ```
+   codesign --force --verbose --sign "Stanford University" <path to InVEST DMG>
+   ```
+
+   The `--force` is needed to overwrite the existing signature.
+
+5. Upload the re-signed DMG to the target distribution locations:
+   * Google Cloud
+   * The Github Release for this version
+5. Repeat for each affected version of InVEST
+
