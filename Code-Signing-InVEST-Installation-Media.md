@@ -9,10 +9,20 @@
 
 Assuming everything is working, installers and disk images on the main `natcap/invest` repository are all automatically signed as a part of the regular Github Actions binary build workflows.
 
+## Renewing a Code-Signing Certificate
+
+1. See instructions at https://uit.stanford.edu/service/ssl/codesigning.
+2. When submitting a support request, **make sure they do not revoke the old certificate**
+   * If prior binaries have not been timestamped, revoking the certificate will cause problems.
+   * Stanford's certificate issuer can handle keeping expired certs around (according to a UIT rep), so let's do that.
+3. When you have the certificate, upload it to GCP and update `Makefile` and our github actions to use the new cert and password.
+
 
 ## If a certificate is revoked
 
-When a certificate is revoked (as it was in January, 2021), the revocation will also prevent Gatekeeper (Mac OS) and SmartScreen (Windows) from opening the installers.  The only known way around this is to re-sign the installation media.
+When a certificate is revoked (as it was in January, 2021), the revocation will also prevent Gatekeeper (Mac OS) and SmartScreen (Windows) from opening the installers if the binaries are not timestamped.  The only known way around this is to re-sign the installation media.
+
+If the binaries were timestamped at the time of signing, there should be no problem with launching the old binaries.
 
 ### Re-Signing on Windows
 
