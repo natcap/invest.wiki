@@ -399,6 +399,12 @@ for later use to avoid recomputing an index.  Most InVEST models use numpy's
 saving the mask of valid pixels to an array called `valid_mask` and then using
 it later with a local operation to minimize the number of pixel-stack operations.
 
+When creating numpy arrays, use the array creation routines that make sense for
+your use case. `numpy.zeros`, `numpy.ones`, `numpy.full` and `numpy.empty` are often good choices.
+For the sake of speed and efficiency, be sure to set an appropriate `dtype` parameter
+to ensure your array only uses the memory required.  Numpy array `dtype`s often
+default to a larger amount of memory than you expect.
+
 ###### Write a cython extension
 
 While `numpy` is incredibly useful and has most of the functions an InVEST model will
