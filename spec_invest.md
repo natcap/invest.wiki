@@ -188,6 +188,9 @@ The `ARGS_SPEC` will be used in a validation function, reducing the amount of wo
         * “freestyle_string” - a string that the user may customize with any valid character
         * “option_string” - a string where the value must belong to a set of options.
         * “boolean” - either true or false (or something that can be cast to True or False)
+    * "units": `<pint.Unit>`
+        * generally used for any numeric type input
+        * import the Unit Registry from `spec_utils.py`
     * "expression": `<string>` (optional)
         * an expression that can be evaluated by python to validate the arg's value
         * see `natcap.invest.validation._evaluate_expression`
