@@ -162,7 +162,7 @@ The `args` dict passed to execute should have the following structure:
 
 All InVEST models will own a data structure with information about the model’s inputs.
 This will be a dictionary (`ARGS_SPEC`) with the structure detailed below.
-The `ARGS_SPEC` will be used in a validation function, reducing the amount of work needed to properly and effectively validate model inputs.
+The `ARGS_SPEC` will be used in a validation function, reducing the amount of work needed to properly and effectively validate model inputs. As of 3.10.0, `ARGS_SPEC` data is also the source of text for the Workbench and for the User's Guide "Data Needs" sections.
 
 * "model_name": “Habitat Risk Assessment” (The human-readable name of the model)
 * "module": “natcap.invest.hra” (The python-importable module name, in practice, use `__name__`)
@@ -170,22 +170,48 @@ The `ARGS_SPEC` will be used in a validation function, reducing the amount of wo
 * "args_with_spatial_overlap":
     * "spatial_keys": [list of string keys]
     * "different_projections_ok": True or False
-* "args": (A dict describing all possible args keys to the model)
+* "args": (A dict describing all possible args accepted by the model's `execute`)
     * <args_key>: (the args key, e.g. ‘workspace_dir’)
     * "name": The human-readable name of this input. The workbench UI displays the "name" property as a label for each input. As such, we want to keep them consistent:
         * The name should be as short as possible. Extra description should go in "about" which becomes the tooltip text.
         * It should be all lower-case, except for things that are always capitalized (acronyms, proper names). Any capitalization rules such as "always capitalize the first letter" will be applied on the workbench side.
     * "type": `<string type>` (one of the following):
-        * “Directory” - a directory that may or may not exist on disk
-        * “File” - a file that may or may not exist on disk
-        * “Raster” - a raster that can be opened with GDAL
-        * “Vector” - a vector that can be opened with GDAL
-        * “CSV” - a CSV on disk (comma-or-semicolon delimited, possibly with a UTF-8 BOM)
-        * “Number” - a scalar value.
-        * “FreestyleString” - a string that the user may customize with any valid character
-        * “OptionString” - a string where the value must belong to a set of options.
-        * “Boolean” - either true or false (or something that can be cast to True or False)
+        * “directory” - a directory that may or may not exist on disk
+        * “file” - a file that may or may not exist on disk
+        * “raster” - a raster that can be opened with GDAL
+        * “vector” - a vector that can be opened with GDAL
+        * “csv” - a CSV on disk (comma-or-semicolon delimited, possibly with a UTF-8 BOM)
+        * “number” - a scalar value.
+        * "integer" - commonly used for biophyiscal table LULC codes
+        * "ratio" - a decimal number between 0 and 1
+        * "percent" - a number between 0 and 100
+        * “freestyle_string” - a string that the user may customize with any valid character
+        * “option_string” - a string where the value must belong to a set of options.
+        * “boolean” - either true or false (or something that can be cast to True or False)
+    * "expression": `<string>` (optional)
+        * an expression that can be evaluated by python to validate the arg's value
+        * see `natcap.invest.validation._evaluate_expression`
+        * e.g. "value > 0"
+        * e.g. "value in {1, 2, 3, 4, 5}"
+    * "bands": `<dict>` (only for raster type - example below)
+        * the value is a nested arg spec, keyed by the band number used by the model.
+    * "columns": `<dict>` (only for csv type - example below)
+        * the values are nested arg specs, keyed by the required column names in the csv.
+    * "fields": `<dict>` (only for vector type - example below)
+        * the values are nested arg specs, keyed by the required field names in the vector.
+    * "projected": `<bool>` (only for vector/raster type)
+        * If `True` the dataset must have a projected  (as opposed to geographic) coordinate system
+        * Can be ommited instead of set to `False`
+    * "projection_units": `<pint.Unit>` (only for vector/raster)
+        * Used if the model has strict requirement for linear units of the coordinate system
+    * "geometries": `<set>` (only for vector type)
+        * the set of acceptable geometry types for input.
+        * types are defined in `spec_utils.py` and should be imported from there.
+    * "options": `<list | dict>` (only for option_string type)
+        * list of strings representing all possible acceptable values
+        * or a dict, where keys are the acceptable input values, and dict values are meaningful descriptions.
     * "required": `True` | `False` | `<boolean expression of args_keys>`
+        * If this attribute is omitted, it defaults to `True`
         * If `True`, the input is required.
         * If `False`, the input is optional.
         * If an expression, the input is conditionally required based on evaluating the expression.
@@ -193,7 +219,37 @@ The `ARGS_SPEC` will be used in a validation function, reducing the amount of wo
           `True` or `False` depending on whether the key-value pair is present in `args`,
           there is a value associated with that key, and that value is truthy.
     * "about": String text about this input.
-    * "validation_options": (type-specific validation options. The options listed here are passed as kwargs to the appropriate `check_*` function defined in `natcap.invest.validation`. See those function definitions and docstrings for more details.
+
+
+Some args can contain further nested args within. Here is an example with a csv arg.
+Each column is treated like an "arg key" and it's value follows the same pattern defined above.
+```python
+"carbon_pools_path": {
+    "type": "csv",
+    "columns": {
+        "lucode": {"type": "integer"},
+        "c_above": {"type": "number", "units": u.metric_ton/u.hectare},
+        "c_below": {"type": "number", "units": u.metric_ton/u.hectare},
+        "c_soil": {"type": "number", "units": u.metric_ton/u.hectare},
+        "c_dead": {"type": "number", "units": u.metric_ton/u.hectare}
+    },
+    "about": (
+        "A table that maps the each LULC class from the LULC map(s)to "
+        "the amount of carbon in their carbon pools."),
+    "name": "Carbon Pools"
+},
+```
+A vector arg can follow the same pattern, but it will have "fields" instead of "columns".
+
+A raster arg will have a "bands" attribute that is treated as a nested arg:
+```python
+"pawc_path": {
+    "type": "raster",
+    "bands": {1: {"type": "ratio"}},
+...
+```
+
+A spec for args that are common across many invest models (e.g. DEM, LULC, AOI, etc) are defined in `spec_utils.py` and should be imported and used from there.
 
 #### What happens within execute()
 Much of what happens within the model is very specific to the model at hand.
