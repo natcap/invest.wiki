@@ -351,7 +351,7 @@ InVEST models should support reading any raster and vector format supported by
 whichever version of GDAL InVEST is built against.
 
 For output spatial files, however, InVEST should write rasters as GeoTiffs and
-vectors as ESRI Shapefiles or geopackages unless some other format makes
+vectors as geopackages ( or ESRI Shapefiles) unless some other format makes
 sense for the domain of this model.
 
 Here are a few other notes about working with geospatial files created within
@@ -369,9 +369,9 @@ InVEST:
 ##### Tabular file format: CSV
 
 InVEST models should read and write CSV files when a table is needed.
+If it's convenient to load the data into a python dictionary,
 `utils.build_lookup_from_csv` is helpful and can handle a variety of edge
-cases.  Pandas is also great and should be used if possible the `utils`
-function is unsuitable.
+cases. If it's convenient to load into a pandas dataframe, use `utils.read_csv_to_dataframe`
 
 If needed, the python stdlib `csv` module can be useful, especially for handling
 nonstandard table layouts. Be forewarned, however, that the `csv` module's
