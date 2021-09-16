@@ -18,11 +18,9 @@ Consider these questions as a group to come to a decision.
 
 ## Run `invest-autotest` on the latest dev build
 
-Before going through with the release process, make sure that the Windows
-binaries work as expected by 
-
-This is to make sure we aren't releasing any changes that in advertently break
-the user experience of running models through the UI.
+Before going through with the release process, run `invest-autotest` to make sure 
+that binaries work as expected. This is to make sure we aren't releasing any 
+changes that inadvertently break the user experience of running models through the UI.
 
 For Windows, run the `invest-autotest.bat` script from a fully-installed 
 (with sample data!) copy of the latest dev build from the branch we're releasing.
