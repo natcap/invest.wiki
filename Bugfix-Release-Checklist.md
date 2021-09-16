@@ -19,12 +19,23 @@ Consider these questions as a group to come to a decision.
 ## Run `invest-autotest` on the latest dev build
 
 Before going through with the release process, make sure that the Windows
-binaries work as expected by running through the `invest-autotest.bat` script
-from a fully-installed (with sample data!) copy of the latest dev build
-from the branch we're releasing.
+binaries work as expected by 
 
 This is to make sure we aren't releasing any changes that in advertently break
 the user experience of running models through the UI.
+
+For Windows, run the `invest-autotest.bat` script from a fully-installed 
+(with sample data!) copy of the latest dev build from the branch we're releasing.
+
+For MacOS, the installation doesn't include sample data so you need to run 
+`invest-autotest.py` directly, telling it where the binaries and sample data are:
+```
+QT_MAC_WANTS_LAYER=1 QT_QPA_PLATFORM_PLUGIN_PATH=/Applications/InVEST.app/Contents/MacOS/invest_dist/PySide2/Qt/plugins python ~/invest/scripts/invest-autotest.py --cwd=~/invest-sample-data/ --binary=/Applications/InVEST.app/Contents/MacOS/invest_dist/invest 
+```
+The QT variables are the same ones that we set in the app bundle. 
+Replace `/Applications/InVEST.app` with the path to the app bundle being tested 
+(if it's different) in both the `QT_QPA_PLATFORM_PLUGIN_PATH` and `--binary` values. 
+Replace the `--cwd` value with the path to the sample data corresponding to the release.
 
 ## Prepare changes for release
 
