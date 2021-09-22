@@ -22,9 +22,11 @@ Before going through with the release process, run `invest-autotest` to make sur
 that binaries work as expected. This is to make sure we aren't releasing any 
 changes that inadvertently break the user experience of running models through the UI.
 
-For Windows, run the `invest-autotest.bat` script from a fully-installed 
+### Windows
+Run the `invest-autotest.bat` script from a fully-installed 
 (with sample data!) copy of the latest dev build from the branch we're releasing.
 
+### MacOS
 For MacOS, the installation doesn't include sample data so you need to run 
 `invest-autotest.py` directly, telling it where the binaries and sample data are:
 ```
@@ -34,6 +36,8 @@ The QT variables are the same ones that we set in the app bundle.
 Replace `/Applications/InVEST.app` with the path to the app bundle being tested 
 (if it's different) in both the `QT_QPA_PLATFORM_PLUGIN_PATH` and `--binary` values. 
 Replace the `--cwd` value with the path to the sample data corresponding to the release.
+
+Note that if testing with a downloaded binary, you'll need to right click > open > open anyway to get around the unidentified developer warning before running `invest-autotest.py`. Otherwise the tests will fail to open the app.
 
 ## Prepare changes for release
 
