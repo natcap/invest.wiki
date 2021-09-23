@@ -36,6 +36,8 @@ The QT variables are the same ones that we set in the app bundle.
 Replace `/Applications/InVEST.app` with the path to the app bundle being tested 
 (if it's different) in both the `QT_QPA_PLATFORM_PLUGIN_PATH` and `--binary` values. 
 Replace the `--cwd` value with the path to the sample data corresponding to the release.
+Make sure you test with the version of the sample data corresponding to the release 
+(check the commit hash in the Makefile).
 
 Note that if testing with a downloaded binary, you'll need to right click > open > open anyway to get around the unidentified developer warning before running `invest-autotest.py`. Otherwise the tests will fail to open the app.
 
