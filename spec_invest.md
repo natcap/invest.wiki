@@ -175,7 +175,7 @@ The `ARGS_SPEC` will be used in a validation function, reducing the amount of wo
     * "name": The human-readable name of this input. The workbench UI displays the "name" property as a label for each input. As such, we want to keep them consistent:
         * The name should be as short as possible. Extra description should go in "about" which becomes the tooltip text.
         * It should be all lower-case, except for things that are always capitalized (acronyms, proper names). Any capitalization rules such as "always capitalize the first letter" will be applied on the workbench side.
-    * "type": `<string type>` (one of the following):
+    * "type": `<string type>` (one of the following) or a `<set type>` (e.g. {"raster", "vector"}):
         * “directory” - a directory that may or may not exist on disk
         * “file” - a file that may or may not exist on disk
         * “raster” - a raster that can be opened with GDAL
