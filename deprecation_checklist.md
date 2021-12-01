@@ -5,7 +5,7 @@
     * `git rm` the model's tests from `tests/`
     * `git rm` the model's UI file from `src/natcap/invest/ui`
     * `git rm` any related sections/pages from the InVEST API documentation at `doc/api-docs`
-    * Edit the `_MODEL_UIS` dict in `src/natcap/invest/cli.py` to remove the model's define entrypoints.
+    * Edit the `MODEL_METADATA` dict in `src/natcap/invest/__init__.py` to remove the model's CLI entrypoints.
     * Remove the model from `setup.py` (not all models will need this)
 * Update the tests
     * `git rm` any test files and/or classes associated with the model
