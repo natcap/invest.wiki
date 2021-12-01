@@ -16,7 +16,7 @@
         * Remove the model's directory from the repo.
         * Remove the model's entry from the `ZIPDIRS` list in `Makefile` if needed.
         * Update the `Makefile` with the new git revision.
-    * Remove any start menu links from the installer at `installer/windows/invest_installer.nsi`
+    * Remove references in `installer/windows/invest_installer.nsi` (Start Menu links & Sample Data downloads)
     * Remove the model's datastack entry/entries from `scripts/invest-autotest.py`
     * Remove the user's guide chapter from the User's Guide repository and update the User's Guide revision in the Makefile accordingly.
 * Update `HISTORY.rst` to note the change.
