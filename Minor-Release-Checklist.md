@@ -32,8 +32,9 @@ To be executed by the Release Manager when we decide to do the minor release.
   - [ ] Update `Makefile` so that the UG, sample data, and test data revisions are correct for the minor release
   - [ ] Verify API docs for correctness (`make apidocs`)
   - [ ] Verify requirements are correct in `python setup.py --long-description` (generated from `README_PYTHON.rst`
-  - [ ] Verify the [InVEST JSON download link handler](https://github.com/natcap/invest-download-links) naming conventions match the generated InVEST release artifacts
+release artifacts
 - [ ] Push your new branch to your fork to trigger builds.
+- [ ] Verify the [InVEST JSON download link handler](https://github.com/natcap/invest-download-links) naming conventions match the generated InVEST 
 
 Note that as additional changes are needed in preparation for the release, they
 may be added to the branch, pushed and tested.
