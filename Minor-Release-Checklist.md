@@ -154,7 +154,8 @@ When binaries finish uploading:
 - [ ] Delete the `release/<version>` release branch
 - [ ] Create a new branch for the next minor release if needed
 - [ ] Scrub any unresolved issues included in the release
-- [ ] PR the User Guide `release/<version>` branch into `main` if needed
+- [ ] If other repos (User Guide, sample-data, test-data) had `release/<version>` branches,
+      this is a good time to merge them into `main/master`.
 
 ## Communicate any changes needed
 
