@@ -154,6 +154,7 @@ When binaries finish uploading:
 - [ ] Delete the `release/<version>` release branch
 - [ ] Create a new branch for the next minor release if needed
 - [ ] Scrub any unresolved issues included in the release
+- [ ] PR the User Guide `release/<version>` branch into `main` if needed
 
 ## Communicate any changes needed
 
