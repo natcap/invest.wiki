@@ -148,6 +148,9 @@ $ ./scripts/release-3-publish.sh <version>
 
   ```shell
   # Requires twine, `pip install twine`
+  # Check that the long-description for the distributions will render correctly on PyPI
+  $ python -m twine check dist/natcap.invest.*.*
+  # Upload the distributions to PyPI
   $ python -m twine upload dist/natcap.invest.*.*
   ```
 
