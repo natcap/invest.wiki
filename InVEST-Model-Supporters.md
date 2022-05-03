@@ -13,14 +13,14 @@ This table is a record of active support personnel for InVEST models. It is inte
 | GLOBIO                             | Becky                              |   |
 | Habitat Quality                    | Jade, Stacie                       |   |
 | HRA                                | Jade, Katie                        |   |
-| NDR                                | Adrian, Rafa, Stacie               |   |
-| Visitation: Recreation and Tourism | Dave, Rob                          |   |
+| NDR                                | Adrian, Rafa, Stacie, Jesse        |   |
+| Visitation: Recreation and Tourism | Dave, Rob, Jesse                   |   |
 | RouteDEM                           | Stacie                             |   |
 | Scenario Generator                 | Becky                              |   |
 | Scenic Quality                     | Rob                                |   |
 | SDR                                | Adrian, Rafa, Stacie, Jesse, Lisa  |   |
 | Seasonal Water Yield               | Adrian, Rafa, Stacie, Jesse        |   |
-| Urban Cooling                      | Chris Nootenboom, Perrine          |   |
+| Urban Cooling                      | Chris Nootenboom, Perrine, Jesse   |   |
 | Urban Flood Risk                   | Ben Janke, Chris Notenboom         |   |
 | Urban Stormwater Retention         | Ben Janke, Chris Notenboom, Perrine|   |
 | Wave Energy                        | Rob                                |   |
