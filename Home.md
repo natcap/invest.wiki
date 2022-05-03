@@ -7,7 +7,7 @@
 
 ## Pages
 
-- [InVEST Model Supporters](./InVEST-Model-Supporters.md)
+- [InVEST Model Supporters](./InVEST-Model-Supporters)
 - [Libraries Used with InVEST](./Libraries-Used-with-InVEST)
 - [Development Workflows and Checklists](./Development-Workflow)
 - Release Checklists
