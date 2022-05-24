@@ -100,6 +100,9 @@ On push, github actions will run tests and build artifacts.  If needed, re-run
 actions jobs and/or make changes to the release.  Artifacts are pushed to GCS
 and also saved to GH Actions.
 
+While waiting, run `make apidocs`. The docs only build during PRs on github Actions.
+So do this to catch issues with HISTORY.rst syntax, etc.
+
 Proceed when:
 - [ ] All binary artifacts created without error
 - [ ] Binary artifacts uploaded to GCS without error
