@@ -104,10 +104,10 @@ Proceed when:
 - [ ] All binary artifacts created without error
 - [ ] Binary artifacts uploaded to GCS without error
 
-If something went wrong and more commits are needed, we need to reset the tag:
+If something went wrong and more commits are needed, we need to move the tag:
 - [ ] Make changes and commit
 - [ ] delete the remote tag: `git push git@github.com:natcap/invest.git :refs/tags/<release version>`
-- [ ] move the tag: `git tag -f <release version>
+- [ ] move the tag: `git tag -f <release version>`
 - [ ] push again, as in the last step of `release-2-commit.sh`
 
 ## Publish the release
