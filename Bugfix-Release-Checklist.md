@@ -170,13 +170,39 @@ $ ./scripts/release-3-publish.sh <version>
 
   </details>
 
-**NOTE:** The natcap website will update download links automatically, but
-there is a delay.
+**NOTE:** The natcap website will update download links automatically, but cron is configured to only do this 1x/day.
 
 <details>
-<summary>Updating InVEST download links on the NatCap website immediately</summary>
+<summary>Updating InVEST download links on the NatCap website on demand</summary>
 
 TODO: finish this.  Waiting on https://github.com/natcap/invest/issues/49
+
+
+1. [Log in to the NatCap website](https://naturalcapitalproject.stanford.edu/user/login), authenticating with your SUNetID:
+
+<img width="384" alt="Screen Shot 2022-05-25 at 9 43 56 AM" src="https://user-images.githubusercontent.com/4583897/170316741-0e51100c-4b05-4058-b2dc-d0152d5f65ec.png">
+
+2. Browse to https://naturalcapitalproject.stanford.edu/invest-software-tool-release-links-import-node-14056
+
+<img width="1193" alt="Screen Shot 2022-05-25 at 9 41 40 AM" src="https://user-images.githubusercontent.com/4583897/170316270-ee04bd79-252c-40b3-9387-77c96cdfa8d1.png">
+
+3. Edit the page: 
+
+<img width="147" alt="Screen Shot 2022-05-25 at 9 36 56 AM" src="https://user-images.githubusercontent.com/4583897/170315579-3b3a8d0b-2db1-42be-a797-a6f2ccbc5d9a.png">
+
+4. Go to the "Import" tab: 
+<img width="908" alt="Screen Shot 2022-05-25 at 9 37 50 AM" src="https://user-images.githubusercontent.com/4583897/170315850-7ff8b492-e458-4cb8-8aff-2f81e8328422.png">
+
+5. Click the "Import" button: 
+
+<img width="446" alt="Screen Shot 2022-05-25 at 9 38 20 AM" src="https://user-images.githubusercontent.com/4583897/170315915-ac5215c9-89f7-4127-af08-03384e0ea670.png">
+
+6. If everything imports successfully, you should see a big green status box with interesting information like this: 
+
+<img width="1206" alt="Screen Shot 2022-05-25 at 9 39 00 AM" src="https://user-images.githubusercontent.com/4583897/170315991-e7d2d58e-43e0-4ed9-8a0d-721559096e61.png">
+
+
+
 
 </details>
 </details>
