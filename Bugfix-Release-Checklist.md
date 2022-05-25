@@ -41,6 +41,9 @@ Make sure you test with the version of the sample data corresponding to the rele
 
 Note that if testing with a downloaded binary, you'll need to right click > open > open anyway to get around the unidentified developer warning before running `invest-autotest.py`. Otherwise the tests will fail to open the app.
 
+## Test the Workbench
+Install and open the latest Workbench builds for Windows & MacOS. Run a model.
+
 ## Prepare changes for release
 
 **Goal:** Make local updates to the `invest` repository for the release
@@ -132,7 +135,9 @@ $ ./scripts/release-3-publish.sh <version>
   * **NOTE:** If downloading from GitHub Actions, artifacts downloaded are zipped into a containing zipfile and must be unzipped first.
   - [ ] InVEST sample data (complete archive)
   - [ ] InVEST Windows Installer
+  - [ ] InVEST Windows Installer - Workbench
   - [ ] InVEST Mac binaries archive
+  - [ ] InVEST Mac binaries archive - Workbench
   - [ ] InVEST User's Guide archive
   - [ ] `natcap.invest` binary distributions
   - [ ] `natcap.invest` source distribution
