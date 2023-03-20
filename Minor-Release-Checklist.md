@@ -21,6 +21,7 @@ Consider these questions as the group comes to a decision.
 
 To be executed by the Release Manager when we decide to do the minor release.
 
+- [ ] Notify the communications team (Elana) of the impending release and important changes.
 - [ ] Create an issue for this release on `natcap/invest`
 - [ ] On your fork:
   - [ ] Pull the latest changes from `release/<version>` upstream
@@ -59,49 +60,17 @@ been built.
 - [ ] Test this
 - [ ] Have one other engineer test the release as well
 
-### Test the Windows binary
+### Test the Workbench
 
-- [ ] Download the windows installer
-- [ ] Install the build and ALL sample data
-- [ ] Run the `invest-autotest` script and verify no crashes.
-  * Uses python on `PATH`; Python must be >= 3.7 AND a 64-bit build.
-  * Use `cmd.exe`.  Running in powershell will hang.
+On a Windows computer:
+- [ ] Download the workbench
+- [ ] Install the build and all sample data
+- [ ] Try running a few models and interacting with anything that changed in this release
 
-<details>
-<summary>Script for launching `invest-autotest`
-
-```shell
-cd C:\InVEST_<version>\invest-3-x86
-./invest-autotest.bat
-```
-
-</details>
-
-### Test the Mac binary
-
-Must be done by a natcapper with a mac.  James and Emily are happy to help :)
-
-- [ ] Download and install the mac binaries
-- [ ] Run the autotest script using the unzipped binaries
-
-<details>
-<summary>Run the autotest script</summary>
-
-This is how the `invest-autotest` script would be run if the binaries were
-unzipped into the `dist` directory within the checked-out `invest` repo.
-
-This also assumes that the sample data have been checked out to the correct
-revision for this release.
-
-```shell
-$ cd scripts
-$ python invest-autotest.py \
-        --cwd ../data/invest-sample-data \
-        --binary ../dist/invest/invest
-```
-
-</details>
-
+On a Mac (James and Emily are happy to help!):
+- [ ] Download the workbench
+- [ ] Install the build and all sample data
+- [ ] Try running a few models and interacting with anything that changed in this release
 
 ## PR changes into `release/<version>`
 
@@ -136,15 +105,24 @@ will be pushed.  Binaries will be created and uploaded to GCS in response.
 
 When binaries finish uploading:
 
-- [ ] Download release artifacts
+- [ ] Download release artifacts from GCS:
   - [ ] InVEST sample data (complete archive)
-  - [ ] InVEST Windows Installer
-  - [ ] InVEST Mac binaries archive
+  - [ ] InVEST Workbench - Windows
+  - [ ] InVEST Workbench - Mac
   - [ ] InVEST User's Guide archive
   - [ ] `natcap.invest` binary distributions
   - [ ] `natcap.invest` source distribution
 - [ ] Attach the release artifacts to the release objects
-- [ ] Use `twine` to upload python distributions to PyPI.
+- [ ] Use `twine` to upload python distributions to PyPI:
+  ```
+  # Example for regular (interactive username and password)
+  $ twine upload ./natcap.invest*
+
+  # Example for uploading with an API key (required if you have 2FA)
+  $ twine upload --username=__token__ --password="$PYPI_API_TOKEN" ./natcap.invest-*
+  ```
+
+**NOTE:** As of 2023-02-30, the website's cron executes **daily** at about 4:30am PT. Remember to factor this in to the timing of announcements.
 
 ## Release cleanup
 
@@ -164,8 +142,8 @@ When binaries finish uploading:
 Consider the following common items, and use your best judgement about whether
 it makes sense to communicate changes to each channel.
 
-* Emailing `natcap-staff@lists.stanford.edu`
-* Updating the Communications Team (currently Sarah) with any big changes so she
+* Emailing `natcappers@lists.stanford.edu`
+* Updating the Communications Team (Elana) with any big changes so she
   can update website content and comms materials as needed.
 * Announce the release on #softwareteam on our slack workspace
 * Tweet the release, mention `@natcapproject`
