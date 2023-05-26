@@ -21,7 +21,7 @@ This table is a record of active support personnel for InVEST models. It is inte
 | SDR                                | Adrian, Rafa, Stacie, Jesse, Lisa  |   |
 | Seasonal Water Yield               | Adrian, Rafa, Stacie, Jesse        |   |
 | Urban Cooling                      | Chris Nootenboom, Perrine, Jesse   |   |
-| Urban Flood Risk                   | Ben Janke, Chris Notenboom         |   |
+| Urban Flood Risk                   | Ben Janke                          |   |
 | Urban Stormwater Retention         | Ben Janke, Chris Notenboom, Perrine|   |
 | Wave Energy                        | Rob                                |   |
 | Wind Energy                        | Rob                                |   |
