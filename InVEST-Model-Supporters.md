@@ -26,4 +26,3 @@ This table is a record of active support personnel for InVEST models. It is inte
 | Wind Energy                        | Rob                                |   |
 | -----------                        | ---                                |   |
 | ROOT                               | Peter Hawthorne, Jade              |   |
-| Rangeland Production               | Ginger                             |   |
