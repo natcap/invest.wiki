@@ -10,7 +10,6 @@ This table is a record of active support personnel for InVEST models. It is inte
 | Crop Production                    | Justin Johnson, Becky              |   |
 | Delineateit                        | Stacie                             |   |
 | Forest Carbon Edge Effects         | Becky                              |   |
-| GLOBIO                             | Becky                              |   |
 | Habitat Quality                    | Jade, Stacie                       |   |
 | HRA                                | Jade, Katie                        |   |
 | NDR                                | Adrian, Rafa, Stacie, Jesse        |   |
