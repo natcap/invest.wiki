@@ -16,161 +16,75 @@ Consider these questions as a group to come to a decision.
   included in the release?
 - Is there already an outstanding, unfinished bugfix release?
 
-## Run `invest-autotest` on the latest dev build
+## Pre-release
+- [ ] Create an issue for this release on `natcap/invest`
+- [ ] Make sure that the UG, sample data, and test data revisions in the Makefile are correct
+- [ ] Verify API docs for correctness (`make apidocs`)
+- [ ] Verify requirements are correct in `python setup.py --long-description` (generated from `README_PYTHON.rst`)
+- [ ] (Minor releases only) PR the release branch into `main`
 
-Before going through with the release process, run `invest-autotest` to make sure 
-that binaries work as expected. This is to make sure we aren't releasing any 
-changes that inadvertently break the user experience of running models through the UI.
+## Run the automated release process
+> **Note**
+> The release process is intended to be atomic. Once the release process is initiated on a particular commit, it should either run to completion on that commit, or roll back to the pre-release state. No one should make changes in the autorelease branch, it is to be used by the release automation bot only. If any last-minute issues are discovered during the release process, stop, roll back, fix the issue through our routine development process, and then restart the release over from the beginning.
 
-### Windows
-Run the `invest-autotest.bat` script from a fully-installed 
-(with sample data!) copy of the latest dev build from the branch we're releasing.
+[Release process flow chart](https://www.figma.com/file/Ku5P8z8V6MJF0KZTquIuHn/Software-release-flowchart?node-id=0-1)
 
-### MacOS
-For MacOS, the installation doesn't include sample data so you need to run 
-`invest-autotest.py` directly, telling it where the binaries and sample data are:
-```
-QT_MAC_WANTS_LAYER=1 QT_QPA_PLATFORM_PLUGIN_PATH=/Applications/InVEST.app/Contents/MacOS/invest_dist/PySide2/Qt/plugins python ~/invest/scripts/invest-autotest.py --cwd=~/invest-sample-data/ --binary=/Applications/InVEST.app/Contents/MacOS/invest_dist/invest 
-```
-The QT variables are the same ones that we set in the app bundle. 
-Replace `/Applications/InVEST.app` with the path to the app bundle being tested 
-(if it's different) in both the `QT_QPA_PLATFORM_PLUGIN_PATH` and `--binary` values. 
-Replace the `--cwd` value with the path to the sample data corresponding to the release.
-Make sure you test with the version of the sample data corresponding to the release 
-(check the commit hash in the Makefile).
+- [ ] Initiate the release by manually triggering the "Release (Part 1 of 2)" Github Action: 
+    - Navigate to the [Actions tab](https://github.com/natcap/invest/actions)
+    - Select "Release (Part 1 of 2)" in the sidebar
+    - Click the "Run workflow" dropdown
+    - Leave the "Use workflow from" dropdown set to the `main` branch
+    - In the `version` box, enter the version to be released
+    - Click "Run workflow"
+    - Wait for the workflow to succeed. If the workflow fails for any reason, it will automatically roll back. Fix any problems and then re-initiate the release.
+- [ ] Navigate to the release PR created by the release workflow. This is the final checkpoint for human review of the release. Follow the instructions in the PR comment:
+  - [ ] Make sure that the automated changes look correct
+  - [ ] Wait for BOTH the PR checks AND the tag checks to complete
+  - [ ] Test the workbench. The release should be tested by at least 2 people and on both Mac and Windows:
+    - [ ] Download the workbench
+    - [ ] Install the build and all sample data
+    - [ ] Try running a few models and interacting with anything that changed in this release.
+    
+  **If there is a bug**, decline the PR. Follow the usual bugfix process (create an issue, submit a fix in a separate PR into `main`, request review). Once the fix has been merged, restart the release process from the beginning.
+  **If either workflow fails due to an intermittent problem**, rerun it through the GitHub UI. Proceed to approve and merge the PR once it succeeds.
 
-Note that if testing with a downloaded binary, you'll need to right click > open > open anyway to get around the unidentified developer warning before running `invest-autotest.py`. Otherwise the tests will fail to open the app.
+- [ ] When everything looks good, approve and merge the release PR. This will trigger the "Release (Part 2 of 2)" Github Action, which publishes the release on Github and PyPI.
+- [ ] Verify that the PyPI release and Github release look correct.
+  The PyPI release should contain:
+    - One wheel for each combination of supported python version and operating system
+    - One sdist tar archive
+      
+  The Github release should contain the above, plus:
+    - InVEST sample data zip archive
+    - InVEST User's Guide zip archive
+    - InVEST Workbench - Windows
+    - InVEST Workbench - Mac
+    - Source code zip archive _(automatically added by Github)_
+    - Source code tar archive _(automatically added by Github)_
 
-## Test the Workbench
-Install and open the latest Workbench builds for Windows & MacOS. Run a model.
+## Post-release
+- [ ] Verify the [InVEST JSON download link handler](https://github.com/natcap/invest-download-links) naming conventions match the generated InVEST
+- [ ] Scrub any unresolved issues included in the release
+- [ ] If other repos (User Guide, sample-data, test-data) had `release/<version>` branches,
+      this is a good time to merge them into `main/master`.
+- [ ] Create a new branch for the next minor release if needed
 
-## Prepare changes for release
+## Communicate any changes needed
 
-**Goal:** Make local updates to the `invest` repository for the release
+**Goal:** Inform people of the new release if it makes sense to do so.
 
-To be executed by the Release Manager when we decide to do a bugfix release.
+Consider the following common items, and use your best judgement about whether
+it makes sense to communicate changes to each channel.
 
-This should be done on the appropriate branch to be released.  Under
-most circumstances, this will be `main`.
-
-```shell
-$ git checkout main
-$ git pull main
-$ ./scripts/release-1-initiate.sh <version>
-```
-
-<details>
-<summary>Alt: Manual Steps</summary>
-
-- [ ] Edit `HISTORY.rst` for release
-  - [ ] Update the version string
-  - [ ] Add today's date
-  - [ ] Leave the "Unreleased Changes" section commented out for later
-- [ ] Update `Makefile` so that the UG rev matches the latest on UG `main`.
-
-</details>
-
-
-## Commit changes for release
-
-**Goal:** Commit local updates
-
-To be executed by the Release Manager when local changes have been prepared.
-
-For a bugfix release, this will usually be based off of the latest changes
-on `main`.
-
-```shell
-$ ./scripts/release-2-commit.sh <version>
-```
-
-<details>
-<summary>Alt: Manual Steps</summary>
-
-- [ ] Create, check out a new branch `autorelease/<version>`
-  - Special-case branch that we can push to on `natcap/invest`
-- [ ] Stage the edited local files for commit
-- [ ] Commit the edited local files
-- [ ] Tag the commit with the release version
-- [ ] Push the new branch and tag to the target repository.
-
-</details>
+* Emailing `natcap-staff@lists.stanford.edu`
+* Updating the Communications Team (currently Sarah) with any big changes so she
+  can update website content and comms materials as needed.
+* Announce the release on #softwareteam on our slack workspace
+* Tweet the release, mention `@natcapproject`
+* Post to the forums
 
 
-## Wait for builds to complete
-
-On push, github actions will run tests and build artifacts.  If needed, re-run
-actions jobs and/or make changes to the release.  Artifacts are pushed to GCS
-and also saved to GH Actions.
-
-While waiting, run `make apidocs`. The docs only build during PRs on github Actions.
-So do this to catch issues with HISTORY.rst syntax, etc.
-
-Proceed when:
-- [ ] All binary artifacts created without error
-- [ ] Binary artifacts uploaded to GCS without error
-
-If something went wrong and more commits are needed, we need to move the tag:
-- [ ] Make changes and commit
-- [ ] delete the remote tag: `git push git@github.com:natcap/invest.git :refs/tags/<release version>`
-- [ ] move the tag: `git tag -f <release version>`
-- [ ] push again, as in the last step of `release-2-commit.sh`
-
-## Publish the release
-
-**Goal:** Make the release available to the world.
-
-To be executed by the Release Manager when binaries are ready for release.
-
-**NOTE:** This script requires `gsutil`, `hub`, `twine` and `pandoc` to be installed and configured in order to work. Running through the steps by hand is often easier.
-
-```shell
-$ ./scripts/release-3-publish.sh <version>
-```
-
-<details>
-<summary>Alt: Manual Steps</summary>
-
-- [ ] Download release artifacts
-  * **NOTE:** If downloading from GitHub Actions, artifacts downloaded are zipped into a containing zipfile and must be unzipped first.
-  - [ ] InVEST sample data (complete archive)
-  - [ ] InVEST Windows Installer
-  - [ ] InVEST Windows Installer - Workbench
-  - [ ] InVEST Mac binaries archive
-  - [ ] InVEST Mac binaries archive - Workbench
-  - [ ] InVEST User's Guide archive
-  - [ ] `natcap.invest` binary distributions
-  - [ ] `natcap.invest` source distribution
-- [ ] [Create a release object](https://github.com/natcap/invest/releases/new) on the target github repo using the tag for the `<version>` we're releasing.  Use the `<version>` as the release name.
-  - [ ] Use notes in `HISTORY.rst` for this release, converted to markdown
-
-    <details>
-    <summary>Script for pandoc/sed conversion</summary>
-
-    ```shell
-    # Requires Pandoc, sed
-    $ ./ci/release/build-release-text-from-history.sh <version>
-    ```
-
-    </details>
-
-  - [ ] Attach the downloaded release artifact to the release objects
-- [ ] Create a pull request from `autorelease/<version>` into `main`
-- [ ] Use [`twine`](https://twine.readthedocs.io/en/latest/) to upload python distributions to PyPI.
-  <details>
-  <summary>Example of twine usage</summary>
-
-  ```shell
-  # Requires twine, `pip install twine`
-  # Check that the long-description for the distributions will render correctly on PyPI
-  $ python -m twine check dist/natcap.invest.*.*
-  # Upload the distributions to PyPI
-  $ python -m twine upload dist/natcap.invest.*.*
-  ```
-
-  </details>
-
-**NOTE:** The natcap website will update download links automatically, but cron is configured to only do this 1x/day.
+**NOTE:** As of 2023-02-30, the website's cron executes **daily** at about 4:30am PT. Remember to factor this in to the timing of announcements.
 
 <details>
 <summary>Updating InVEST download links on the NatCap website on demand</summary>
@@ -200,30 +114,3 @@ TODO: finish this.  Waiting on https://github.com/natcap/invest/issues/49
 6. If everything imports successfully, you should see a big green status box with interesting information like this: 
 
 <img width="1206" alt="Screen Shot 2022-05-25 at 9 39 00 AM" src="https://user-images.githubusercontent.com/4583897/170315991-e7d2d58e-43e0-4ed9-8a0d-721559096e61.png">
-
-
-
-
-</details>
-</details>
-
-## Release cleanup
-
-**Goal:** Tidy up the repository after the release.
-
-- [ ] Delete branch `autorelease/<version>` after the release PR is merged
-- [ ] Scrub any resolved issues included in the release
-
-## Communicate any changes needed
-
-**Goal:** Inform people of the new release if it makes sense to do so.
-
-Consider the following common items, and use your best judgement about whether
-it makes sense to communicate changes to each channel.
-
-* Emailing `natcap-staff@lists.stanford.edu`
-* Updating the Communications Team (currently Sarah) with any big changes so she
-  can update website content and comms materials as needed.
-* Announce the release on #softwareteam on our slack workspace
-* Tweet the release, mention `@natcapproject`
-* Post to the forums
