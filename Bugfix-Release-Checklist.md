@@ -20,7 +20,7 @@ Consider these questions as a group to come to a decision.
 - [ ] Create an issue for this release on `natcap/invest`
 - [ ] Make sure that the UG, sample data, and test data revisions in the Makefile are correct
 - [ ] Verify API docs for correctness (`make apidocs`)
-- [ ] Verify requirements are correct in `python setup.py --long-description` (generated from `README_PYTHON.rst`)
+- [ ] Verify requirements are correct in pyproject.toml
 - [ ] (Minor releases only) PR the release branch into `main`
 
 ## Run the automated release process
