@@ -77,9 +77,9 @@ Consider the following common items, and use your best judgement about whether
 it makes sense to communicate changes to each channel.
 
 * Emailing `natcap-staff@lists.stanford.edu`
-* Updating the Communications Team (currently Sarah) with any big changes so she
+* Updating the Communications Team with any big changes so they
   can update website content and comms materials as needed.
-* Announce the release on #softwareteam on our slack workspace
+* Announce the release on #general of our Slack workspace
 * Tweet the release, mention `@natcapproject`
 * Post to the forums
 
