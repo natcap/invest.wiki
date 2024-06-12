@@ -46,6 +46,23 @@ and open a PR for it into `main`.
 
 Take a look at the PR for instructions.
 
+## Sign Windows Binaries
+
+Once the release automation is complete and has uploaded binaries to everywhere
+they need to go, we need to sign the Windows binaries.  This is unfortunately a
+manual process and must be done by someone in possession of an appropriate
+code-signing certificate.
+
+1. Set up your yubikey by ensuring your PUK is not set to the default and that
+   you have the Yubikey smart card minidriver installed.  See the
+   [yubico docs](https://support.yubico.com/hc/en-us/articles/360016614840-Code-Signing-with-the-YubiKey-on-Windows) for complete steps.
+2. On a Windows computer, download the Windows installer for the Workbench from
+   the release page on GitHub.
+3. Follow the steps on the [yubico docs under "Procedure"](https://support.yubico.com/hc/en-us/articles/360016614840-Code-Signing-with-the-YubiKey-on-Windows)
+   to sign the installer.
+4. Upload the signed installer to the release page on GitHub and to Google
+   Cloud, overwriting the binaries that are already there.
+
 ## Release cleanup
 
 **Goal:** Tidy up the repository after the release.
