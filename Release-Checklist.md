@@ -76,6 +76,9 @@ code-signing certificate.
 
 **Goal:** Inform people of the new release if it makes sense to do so.
 
+Website download links must be updated manually.  To do this, contact someone
+with edit permissions to the website, currently Elana, Terry, Doug and James.
+
 Consider the following common items, and use your best judgement about whether
 it makes sense to communicate changes to each channel.  Bugfix releases may not
 need as much fanfare as a minor release.
