@@ -92,7 +92,8 @@ When the conda-forge project detects that there is a new source distribution on
 PyPI, it will automatically create a new PR for the new release in the
 feedstock.  If the package builds on all target OSes and tests pass, the
 feedstock is configured to automatically merge the PR, which will officially
-release the new version.
+release the new version.  It will generally take a few hours for the
+conda-forge automation to detect a new package.
 
 As a part of the PR for a new version, conda-forge will try to import all of
 the files in the `natcap.invest` package.  If this fails, it is likely that
