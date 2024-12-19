@@ -1,29 +1,4 @@
-# Bugfix Release Checklist
-
-This checklist is meant to ensure that we accomplish the required steps when
-doing a release.  It is _not_ meant to make decisions for us.
-
-## Pre-Release: Should a release happen?
-
-**Goal:** Determine whether a release should happen at this time.
-
-Consider these questions as a group to come to a decision.
-
-- Are there unreleased changes on `main`?
-- Is there a critical bugfix to distribute to users?
-- Are tests passing on `main`?
-- Are there any bugfix PRs that are about to be merged that should be
-  included in the release?
-- Is there already an outstanding, unfinished bugfix release?
-
-## Pre-release
-- [ ] Create an issue for this release on `natcap/invest`
-- [ ] Make sure that the UG, sample data, and test data revisions in the Makefile are correct
-- [ ] Verify API docs for correctness (`make apidocs`)
-- [ ] Verify requirements are correct in pyproject.toml
-- [ ] (Minor releases only) PR the release branch into `main`
-
-## Run the automated release process
+## Running the automated release process
 > **Note**
 > The release process is intended to be atomic. Once the release process is initiated on a particular commit, it should either run to completion on that commit, or roll back to the pre-release state. No one should make changes in the autorelease branch, it is to be used by the release automation bot only. If any last-minute issues are discovered during the release process, stop, roll back, fix the issue through our routine development process, and then restart the release over from the beginning.
 
