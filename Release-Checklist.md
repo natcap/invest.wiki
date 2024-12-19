@@ -36,8 +36,8 @@ If a release is being planned:
 ## Before initializing release automation
 - [ ] Create an issue for this release on `natcap/invest`
 - [ ] Make sure the sample data, and test data revisions in the Makefile are correct
-- [ ] Make sure the User's Guide revisions in the Makefile are correct.  
-Often this should be the `HEAD` of `main`, but sometimes a release branch exists in the User's Guide.  
+- [ ] Make sure the User's Guide revisions in the Makefile are correct.
+Often this should be the `HEAD` of `main`, but sometimes a release branch exists in the User's Guide.
 Make sure to merge the UG `main` into that release branch, then set the Makefile revision as the `HEAD` of the release branch
 - [ ] Verify API docs for correctness (`make apidocs`)
 - [ ] Verify requirements are correct in pyproject.toml
@@ -73,10 +73,33 @@ code-signing certificate.
    [yubico docs](https://support.yubico.com/hc/en-us/articles/360016614840-Code-Signing-with-the-YubiKey-on-Windows) for complete steps.
 2. On a Windows computer, download the Windows installer for the Workbench from
    the release page on GitHub.
-3. Follow the steps on the [yubico docs under "Procedure"](https://support.yubico.com/hc/en-us/articles/360016614840-Code-Signing-with-the-YubiKey-on-Windows)
-   to sign the installer.
-4. Upload the signed installer to the release page on GitHub and to Google
+3. Open a command prompt (recommended: use "Developer Command Prompt for VS 2019")
+   and navigate to the directory where the downloaded installer is located.
+4. Follow the steps on the [yubico docs under "Procedure"](https://support.yubico.com/hc/en-us/articles/360016614840-Code-Signing-with-the-YubiKey-on-Windows)
+   to sign the installer.  If you're using a Developer Command Prompt,
+   `signtool.exe` will already be on your `PATH`.
+5. Upload the signed installer to the release page on GitHub and to Google
    Cloud, overwriting the binaries that are already there.
+
+## Conda-forge builds
+
+The `natcap.invest` package has a conda-forge package:
+
+* Feedstock repo: https://github.com/conda-forge/natcap.invest-feedstock
+* Package on conda-forge: https://anaconda.org/conda-forge/natcap.invest
+
+When the conda-forge project detects that there is a new source distribution on
+PyPI, it will automatically create a new PR for the new release in the
+feedstock.  If the package builds on all target OSes and tests pass, the
+feedstock is configured to automatically merge the PR, which will officially
+release the new version.
+
+As a part of the PR for a new version, conda-forge will try to import all of
+the files in the `natcap.invest` package.  If this fails, it is likely that
+there was a new dependency added to `natcap.invest` that needs to be added to
+`recipe/meta.yaml` in the feedstock repo.  Follow the instructions in the PR body
+and peruse the [conda-forge maintainer docs](https://conda-forge.org/docs/maintainer/)
+for more information.
 
 ## Release cleanup
 
