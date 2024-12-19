@@ -59,6 +59,8 @@ and open a PR for it into `main`.
 
 Take a look at the PR for instructions.
 
+[See more details on the automated release process](https://github.com/natcap/invest/wiki/Bugfix-Release-Checklist/#run-the-automated-release-process)
+
 ## Sign Windows Binaries
 
 Once the release automation is complete and has uploaded binaries to everywhere
