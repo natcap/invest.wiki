@@ -12,7 +12,6 @@
 - [Development Workflows and Checklists](./Development-Workflow)
 - Release Checklists
   - [Release Checklist (minor and bugfix)](./Release-Checklist)
-  - [Bugfix Release Checklist](./Bugfix-Release-Checklist)
-  - [Minor Release Checklist](./Minor-Release-Checklist)
+  - [About the Automated release process](./About-the-automated-release-process)
 - [Deprecation Checklist](./deprecation_checklist)
 - [Code Signing (and Re-Signing)](./Code-Signing-InVEST-Installation-Media)
