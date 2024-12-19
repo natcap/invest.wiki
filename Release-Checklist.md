@@ -33,6 +33,17 @@ If a release is being planned:
   model.
 - [ ] Slack Elana to let her know what the rough timeline for the InVEST release will be.
 
+## Before initializing release automation
+- [ ] Create an issue for this release on `natcap/invest`
+- [ ] Make sure the sample data, and test data revisions in the Makefile are correct
+- [ ] Make sure the User's Guide revisions in the Makefile are correct.  
+Often this should be the `HEAD` of `main`, but sometimes a release branch exists in the User's Guide.  
+Make sure to merge the UG `main` into that release branch, then set the Makefile revision as the `HEAD` of the release branch
+- [ ] Verify API docs for correctness (`make apidocs`)
+- [ ] Verify requirements are correct in pyproject.toml
+- [ ] (Minor releases only) PR the release branch into `main`
+
+
 ## Initialize the release automation
 
 On the `natcap/invest` repository, go to the "Actions" tab, and in the
