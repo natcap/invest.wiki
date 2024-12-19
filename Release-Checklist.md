@@ -41,6 +41,8 @@ you should see a dropdown that says "Run workflow".  Click that, select the
 branch to base this release off of (usually `main`) and enter the version
 number (e.v. `3.14.2`). Click the green "Run workflow" button.
 
+_If Part 1 fails on `git checkout`, check the `AUTORELEASE_BOT_PAT` token, it may have expired._
+
 This will create a new autorelease branch, make a few changes for the release
 and open a PR for it into `main`.
 
