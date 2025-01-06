@@ -11,7 +11,7 @@ This table is a record of active support personnel for InVEST models. It is inte
 | Delineateit                        | Stacie                             |   |
 | Forest Carbon Edge Effects         | Becky                              |   |
 | Habitat Quality                    | Jade, Stacie                       |   |
-| HRA                                | Jade, Katie                        |   |
+| HRA                                | Jade                               |   |
 | NDR                                | Adrian, Rafa, Stacie, Jesse        |   |
 | Visitation: Recreation and Tourism | Dave, Rob, Jesse                   |   |
 | RouteDEM                           | Stacie                             |   |
