@@ -13,14 +13,19 @@ As of March 2025, this VM is running two `recmodel_server` processes:
 * uses a `natcap.invest` installation in conda env: /usr/local/recreation-server/invest/env
 * logs to `/usr/local/recreation-server/nohup_recmodel_server.txt`
 * writes local cache data to `/usr/local/recreation-server/recserver_cache_py36`
+* `cron_find_rm_cached_workspaces.sh`: a cron job for deleting week-old workspaces from `recserver_cache_py36`.
 ### post-3.15.0 - all resources are under `/usr/local/recreation-server/invest_3.15.0/`
 * `invest/` is a clone of the invest repo. `invest/env` is a mamba environment with invest installed
 * `server/` is a workspace for,
   + `volume/`: a `gcs-fuse` mounted GCS bucket (see Data section below)
-  + `flickr/`: a local cache workspace for flickr quadtree queries
-  + `twitter/`: a local cache workspace for twitter quadtree queries
+  + `flickr/`: a local directory containing a build of the global flickr quadtree.
+  + `flickr/local`: a local cache workspace for flickr quadtree queries
+  + `twitter/`: a local directory containing just the index of the global twitter quadtree.
+  + `twitter/local`: a local cache workspace for twitter quadtree queries
   + `log.txt`: a logfile for the server process
 * `invest/scripts/recreation_server/launch_recserver.sh` starts the `recmodel_server` process.
+* `server/cron_find_rm_cached_workspaces.sh`: a cron job for deleting week-old workspaces from `flickr/local` and `twitter/local`.
+  + This is a local copy of `invest/scripts/recreation_server/cron_find_rm_cached_workspaces.sh`
 
 ## VM Details:
 * GCP Project: NatCap Servers
