@@ -14,7 +14,7 @@ As of March 2025, this VM is running two `recmodel_server` processes:
 * logs to `/usr/local/recreation-server/nohup_recmodel_server.txt`
 * writes local cache data to `/usr/local/recreation-server/recserver_cache_py36`
 * `cron_find_rm_cached_workspaces.sh`: a cron job for deleting week-old workspaces from `recserver_cache_py36`.
-### post-3.15.0 - all resources are under `/usr/local/recreation-server/invest_3.15.0/`
+### post-3.15.0 - all resources are under `/usr/local/recreation-server/invest_3_15_0/`
 * `invest/` is a clone of the invest repo. `invest/env` is a mamba environment with invest installed
 * `server/` is a workspace for,
   + `volume/`: a `gcs-fuse` mounted GCS bucket (see Data section below)
