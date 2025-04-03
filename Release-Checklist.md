@@ -61,25 +61,15 @@ Take a look at the PR for instructions.
 
 [See more details on the automated release process](https://github.com/natcap/invest/wiki/Bugfix-Release-Checklist/#run-the-automated-release-process)
 
-## Sign Windows Binaries
+### Signed Binaries
+Windows and Mac Binaries should get signed automatically after they are built
+and deployed by the GHA Build Binaries jobs. Check the #sw-invest channel for
+a notification that signing was successful, and to find links to the signed
+artifacts on GCS.
 
-Once the release automation is complete and has uploaded binaries to everywhere
-they need to go, we need to sign the Windows binaries.  This is unfortunately a
-manual process and must be done by someone in possession of an appropriate
-code-signing certificate.
+Previously, we had a manual signing process for Windows. If we need to revert to that,
+see [Yubikey code-signing instructions](https://github.com/natcap/invest/wiki/Code-Signing-InVEST-Installation-Media#the-most-recent-manual-windows-code-signing-steps-spring-2025)
 
-1. Set up your yubikey by ensuring your PUK is not set to the default and that
-   you have the Yubikey smart card minidriver installed.  See the
-   [yubico docs](https://support.yubico.com/hc/en-us/articles/360016614840-Code-Signing-with-the-YubiKey-on-Windows) for complete steps.
-2. On a Windows computer, download the Windows installer for the Workbench from
-   the release page on GitHub.
-3. Open a command prompt (recommended: use "Developer Command Prompt for VS 2019")
-   and navigate to the directory where the downloaded installer is located.
-4. Follow the steps on the [yubico docs under "Procedure"](https://support.yubico.com/hc/en-us/articles/360016614840-Code-Signing-with-the-YubiKey-on-Windows)
-   to sign the installer.  If you're using a Developer Command Prompt,
-   `signtool.exe` will already be on your `PATH`.
-5. Upload the signed installer to the release page on GitHub and to Google
-   Cloud, overwriting the binaries that are already there.
 
 ## Conda-forge builds
 
