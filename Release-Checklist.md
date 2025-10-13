@@ -42,6 +42,7 @@ Make sure to merge the UG `main` into that release branch, then set the Makefile
 - [ ] Verify API docs for correctness (`make apidocs`)
 - [ ] Verify requirements are correct in pyproject.toml
 - [ ] (Minor releases only) PR the release branch into `main`
+- [ ] (Minor releases only) On merge into `main` ensure `Run invest-autotest with binaries` action completes successfully
 
 
 ## Initialize the release automation
