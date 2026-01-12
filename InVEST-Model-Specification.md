@@ -84,12 +84,19 @@ by InVEST as of InVEST 3.8.0.
 
 ### Where to save a model's source code
 
-Most models can be contained within a single python file, at
-`src/natcap/invest/<model>.py`.  Models with compiled components (`*.pyx`, `*.c`,
-`*.cpp`), resource files (`*.js`, `*.png`), or multiple tools (such as preprocessors)
-might have their own subpackage of `natcap.invest`.  In this case, the main model
-entrypoint would be at `src/natcap/invest/<model>/<model>.py`, and model
+Models should have their own subpackage of `natcap.invest`. Some models may be contained 
+within a single python file, but they should still be placed in a subpackage to allow future
+modules to be added. For example, `src/natcap/invest/<model>/<model>.py`. 
+Models with compiled components (`*.pyx`, `*.c`, `*.cpp`), resource files (`*.js`, `*.png`), 
+or multiple tools (such as preprocessors) will also have their own subpackage of `natcap.invest`.
+In this case, the main model entrypoint would be at `src/natcap/invest/<model>/<model>.py`, and model
 resources would be saved into the same directory.
+
+Models must have the following attributes, which should be available on the model subpackage,
+as well as on any modules where they are defined. See below for details on these attributes.
+* `execute` function
+* `validate` function
+* `MODEL_SPEC` instance of `natcap.invest.spec.ModelSpec`
 
 ### File authoring
 
