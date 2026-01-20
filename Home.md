@@ -9,7 +9,6 @@
 
 - [InVEST Model Supporters](./InVEST-Model-Supporters)
 - [Libraries Used with InVEST](./Libraries-Used-with-InVEST)
-- [Development Workflows and Checklists](./Development-Workflow)
 - Release Checklists
   - [Release Checklist (minor and bugfix)](./Release-Checklist)
   - [About the Automated release process](./About-the-automated-release-process)
