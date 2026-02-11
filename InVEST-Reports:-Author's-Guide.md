@@ -34,7 +34,6 @@ TODO: we can try to minimize the need to define all of these in every reporter
         target_file.write(TEMPLATE.render(
             report_script=__file__,
             timestamp=time.strftime('%Y-%m-%d %H:%M'),
-            page_title=f'InVEST Results: {model_name}',
             model_id=model_spec.model_id,
             model_name=model_name,
             model_description=model_description,
