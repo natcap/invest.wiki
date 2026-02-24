@@ -33,6 +33,14 @@ If a release is being planned:
   model.
 - [ ] Slack Elana to let her know what the rough timeline for the InVEST release will be.
 
+## Pre-Release: Have there been any recent minor GDAL releases?
+
+- [ ] Have there been any minor releases to GDAL?  https://github.com/OSGeo/gdal/releases
+- [ ] Add any new minor (e.g. GDAL 3.X) releases to our conda-forge recipes
+      - Be sure to add to both [pygeoprocessing](https://github.com/conda-forge/pygeoprocessing-feedstock) and [InVEST](https://github.com/conda-forge/natcap.invest-feedstock) feedstocks
+      - Add the version to the file `recipe/conda_build_config.yaml` in the GDAL version list
+      - Make sure to rerender the recipe (can be done in the PR via the conda-forge-admin bot) to include the new GDAL version in the build matrix.
+
 ## Before initializing release automation
 - [ ] Create an issue for this release on `natcap/invest`
 - [ ] Make sure the sample data, and test data revisions in the Makefile are correct
