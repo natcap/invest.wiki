@@ -68,7 +68,7 @@ and open a PR for it into `main`.
 
 Take a look at the PR for instructions.
 
-[See more details on the automated release process](https://github.com/natcap/invest/wiki/Bugfix-Release-Checklist/#run-the-automated-release-process)
+[See more details on the automated release process](https://github.com/natcap/invest/wiki/About-the-automated-release-process)
 
 ### Signed Binaries
 Windows and Mac Binaries should get signed automatically after they are built
