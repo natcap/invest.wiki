@@ -106,6 +106,7 @@ for more information.
 **Goal:** Tidy up the repository after the release.
 
 - [ ] Delete the `autorelease/<version>` release branch
+- [ ] Delete the `release/<version>` branch (this will require temporarily allowing release branches to be deleted; make sure to uncheck "Allow deletions" after deleting the branch)
 - [ ] Scrub any unresolved issues or milestones from the release
 - [ ] If other repos (User Guide, sample-data, test-data) had `release/<version>` branches,
       this is a good time to merge them into `main/master`.
