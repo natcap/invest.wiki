@@ -28,7 +28,7 @@ As of March 2025, this VM is running two `recmodel_server` processes:
   + This is a local copy of `invest/scripts/recreation_server/cron_find_rm_cached_workspaces.sh`
 ### 3.19.0 - ? - all resources are also under `/usr/local/recreation-server/invest_3_15_0/`
 * This process shares all the same resources as the 3.15.0 - 3.18.0 process, except,
-  + `natcap.invest` is installed into `/invest_3_19_0/env` from source code in `invest_3_19_0`. Currently, this installs `davemfish/bugfix/REC-1950-smaller-data-transfers`.
+  + `natcap.invest` is installed into `invest_3_19_0/env` from source code in `invest_3_19_0`. Currently, this installs `davemfish/bugfix/REC-1950-smaller-data-transfers`.
   + `invest_3_19_0/scripts/recreation_server/launch_recserver.sh` starts the `recmodel_server` process.
   + The server logs to `server/pyro_invest319.log`
 * Cache workspaces for this server are the same as for the 3.15.0 - 3.18.0 server, so the same cron job will clear them.
