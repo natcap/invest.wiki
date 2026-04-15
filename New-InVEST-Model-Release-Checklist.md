@@ -29,6 +29,7 @@ This checklist is intended to standardize the release process for new InVEST mod
   - [ ] GIS analysts and software lead review  
 - [ ] Sample data must have metadata (GeoMetaMaker YAMLs)  
   - [ ] PEP proposer ensures that citations and descriptions are manually filled in
+- [ ] Software lead ensures that the sample data is downloadable via the Workbench Data Download Modal and gets deployed to GCS
 
 ### User Guide
 
