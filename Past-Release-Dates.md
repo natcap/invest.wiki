@@ -1,10 +1,14 @@
 # About this page
 
-The following is a list of InVEST releases alongside their release dates. It includes all releases listed in HISTORY.rst as of this writing, specifically: all releases from 2.0 Beta (2011-02-14) through at least 3.17.2 (2025-12-02). 
+The following is a list of InVEST releases alongside their release dates. It includes all releases listed in HISTORY.rst as of this writing, specifically: all releases from 2.0 Beta (2011-02-14) through at least 3.19.0 (2026-04-16). 
 
 This list was created to support the InVEST Usage Stats Dashboard but is not used directly by the dashboard's custom queries or in any other automation. It exists here for reference purposes. Any updates to this list must be done manually.
 
 # InVEST releases with dates (since 2011)
+
+## 2026
+- 3.19.0 (2026-04-16)
+- 3.18.0 (2026-02-25)
 
 ## 2025
 - 3.17.2 (2025-12-02)
