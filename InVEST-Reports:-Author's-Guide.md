@@ -46,6 +46,25 @@ TODO: we can try to minimize the need to define all of these in every reporter
 For plotting rasters, use matplotlib wrapper functions defined in `raster_utils.py`
 For plotting vectors, use `altair`.
 
+### Notes on using `altair`
+`Altair` charts typically use a `dataframe` or a `geodataframe` as the datasource.
+A chart is defined and then exported to a json (`vegalite`) specification. For example,
+```
+chart = altair.Chart(dataframe).mark_bar().encode(
+    x='a',
+    y='b'
+)
+chart_specification = chart.to_json()
+```
+The vegalite specification includes the chart configuration _and_ a JSON representation of the source data. So when we embed this chart in a report, we are embedding the entire source dataset in the html document.
+
+It's common to make multiple plots based on the same dataframe, and when doing so, there are a few ways to let the plots share the same datasource so that the JSON data is not duplicated in the report document. The options:
+* [facet](https://altair-viz.github.io/user_guide/compound_charts.html#faceted-charts) - can use if source data is a long-formatted table
+* [repeat](https://altair-viz.github.io/user_guide/compound_charts.html#repeated-charts) - can use if source data is a wide-formatted table
+* [concatenate](https://altair-viz.github.io/user_guide/compound_charts.html#horizontal-concatenation) - can always use
+
+In practice, concatenating chart specifications is often the easiest thing to do. It allows for the most customization of each individual plot. If two or more specifications are concatenated, and they are all based on the same datasource (i.e. `altair.Chart(dataframe)`) then the data will be shared, not duplicated across chart specifications.
+
 ## A Jinja2 Template
 The model's report template should extend from `base.html` and add items within the `content` block:
 ```html
