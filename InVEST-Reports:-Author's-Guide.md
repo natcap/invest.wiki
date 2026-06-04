@@ -43,10 +43,18 @@ TODO: we can try to minimize the need to define all of these in every reporter
             ...
         ))
 ```
-For plotting rasters, use matplotlib wrapper functions defined in `raster_utils.py`
-For plotting vectors, use `altair`.
+### Notes on plotting rasters
+`matplotlib` wrapper functions are defined in `raster_utils.py`. There are a few to choose from:
+* [`plot_raster_list`](https://invest.readthedocs.io/en/latest/api/natcap.invest.reports.raster_utils.html#natcap.invest.reports.raster_utils.plot_raster_list) - plot an arbitrary list of rasters, each as a subplot in a single figure
+  * it is most common to call this using the wrapper [`plot_and_base64_encode_rasters`](https://invest.readthedocs.io/en/latest/api/natcap.invest.reports.raster_utils.html#natcap.invest.reports.raster_utils.plot_and_base64_encode_rasters), which returns the figure as a base64 encoded png ready to pass to an html template
+* [`plot_raster_facets`](https://invest.readthedocs.io/en/latest/api/natcap.invest.reports.raster_utils.html#natcap.invest.reports.raster_utils.plot_raster_facets) - plot a list of rasters where all subplots will share a fixed colorscale that spans the global min & max values.
+  * This is useful when you want to make direct comparisons across maps. Do not use with categorical data.
+* [`plot_categorical_raster_with_table`](https://invest.readthedocs.io/en/latest/api/natcap.invest.reports.raster_utils.html#natcap.invest.reports.raster_utils.plot_categorical_raster_with_table) - Plot one or two categorical rasters and generate an HTML table legend.
+  * Use this for LULC rasters, where the raster attribute table is likely to contain useful info.
+  * Plan on including the image and html table in a dedicated accordion section in the template.
 
-### Notes on using `altair`
+
+### Notes on using `altair` (for vector plots)
 `Altair` charts typically use a `dataframe` or a `geodataframe` as the datasource.
 A chart is defined and then exported to a json (`vegalite`) specification. For example,
 ```
