@@ -19,8 +19,12 @@
     - [ ] Download the workbench
     - [ ] Install the build and all sample data
     - [ ] Try running a few models and interacting with anything that changed in this release.
+
+
+  **If the workflow fails on `git checkout`, check the `AUTORELEASE_BOT_PAT` token, it may have expired.**
     
   **If there is a bug**, manually run the Release Rollback action. Follow the usual bugfix process (create an issue, submit a fix in a separate PR into `main`, request review). Once the fix has been merged, restart the release process from the beginning.
+
   **If the workflow fails due to an intermittent problem**, rerun it through the GitHub UI. Proceed once it succeeds.
 
 - [ ] When everything looks good, manually trigger the "Release (Part 2 of 2)" Github Action, which publishes the release on Github and PyPI.
