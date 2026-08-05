@@ -55,20 +55,7 @@ Make sure to merge the UG `main` into that release branch, then set the Makefile
 
 ## Initialize the release automation
 
-On the `natcap/invest` repository, go to the "Actions" tab, and in the
-left-hand sidebar, click "Release (Part 1 of 2).  Then, on the right-hand-side,
-you should see a dropdown that says "Run workflow".  Click that, select the
-branch to base this release off of (usually `main`) and enter the version
-number (e.v. `3.14.2`). Click the green "Run workflow" button.
-
-_If Part 1 fails on `git checkout`, check the `AUTORELEASE_BOT_PAT` token, it may have expired._
-
-This will create a new autorelease branch, make a few changes for the release
-and open a PR for it into `main`.
-
-Take a look at the PR for instructions.
-
-[See more details on the automated release process](https://github.com/natcap/invest/wiki/About-the-automated-release-process)
+Instructions for running the automated release process are [here](https://github.com/natcap/invest/wiki/About-the-automated-release-process).
 
 ### Signed Binaries
 Windows and Mac Binaries should get signed automatically after they are built
