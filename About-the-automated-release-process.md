@@ -14,7 +14,7 @@
     - Wait for the workflow to succeed. If the workflow fails for any reason, manually trigger the "Release Rollback" action. Fix any problems and then re-initiate the release.
 - [ ] Review the automated changes made on the auto-release branch, and wait for the tag checks to complete. This is the final checkpoint for human review of the release. Links to the diff and the tag checks are printed out in the final step of the Release Part 1 action.
   - [ ] Make sure that the automated changes look correct
-  - [ ] Wait for BOTH the PR checks AND the tag checks to complete
+  - [ ] Wait for the tag checks to complete and for binaries to be signed. Signed binaries for the tag builds will post to Slack #sw-invest
   - [ ] Test the workbench. The release should be tested by at least 2 people and on both Mac and Windows:
     - [ ] Download the workbench
     - [ ] Install the build and all sample data
@@ -28,6 +28,7 @@
   **If the workflow fails due to an intermittent problem**, rerun it through the GitHub UI. Proceed once it succeeds.
 
 - [ ] When everything looks good, manually trigger the "Release (Part 2 of 2)" Github Action, which publishes the release on Github and PyPI.
+  - If Part 2 Workflow fails, consider completing the steps in that workflow manually.
 - [ ] Verify that the PyPI release and Github release look correct.
   The PyPI release should contain:
     - One wheel for each combination of supported python version and operating system
