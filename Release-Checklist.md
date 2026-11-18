@@ -49,6 +49,7 @@ Often this should be the `HEAD` of `main`, but sometimes a release branch exists
 Make sure to merge the UG `main` into that release branch, then set the Makefile revision as the `HEAD` of the release branch
 - [ ] Verify API docs for correctness (`make apidocs`)
 - [ ] Verify requirements are correct in pyproject.toml
+- [ ] (Minor releases only) Consider adding a Highlights section to History
 - [ ] (Minor releases only) PR the release branch into `main`
 - [ ] (Minor releases only) On merge into `main` ensure `Run invest-autotest with binaries` action completes successfully
 
