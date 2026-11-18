@@ -43,16 +43,15 @@ If a release is being planned:
 
 ## Before initializing release automation
 - [ ] Create an issue for this release on `natcap/invest`
+- [ ] (Minor releases only) PR the release branch into `main`
+- [ ] (Minor releases only) On merge into `main` ensure `Run invest-autotest with binaries` action completes successfully
+- [ ] (Minor releases only) Consider adding a Highlights section to History
 - [ ] Make sure the sample data, and test data revisions in the Makefile are correct
 - [ ] Make sure the User's Guide revisions in the Makefile are correct.
 Often this should be the `HEAD` of `main`, but sometimes a release branch exists in the User's Guide.
 Make sure to merge the UG `main` into that release branch, then set the Makefile revision as the `HEAD` of the release branch
 - [ ] Verify API docs for correctness (`make apidocs`)
 - [ ] Verify requirements are correct in pyproject.toml
-- [ ] (Minor releases only) Consider adding a Highlights section to History
-- [ ] (Minor releases only) PR the release branch into `main`
-- [ ] (Minor releases only) On merge into `main` ensure `Run invest-autotest with binaries` action completes successfully
-
 
 ## Initialize the release automation
 
