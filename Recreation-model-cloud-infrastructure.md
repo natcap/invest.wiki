@@ -8,11 +8,16 @@ See `invest/infrastructure/recreation_server/README.md` for details on how the V
 and how to do common maintenance operations.
 
 ## Infrastructure History
+### 15 December 2026
+`recreation-server-3`, which was serving clients on versions 3.15.0 - 3.18.0 is now permanently offline.
+No client had used this server since at least November 2nd (that's as far back as the logfile goes).
+We decided to shut it down to minimize our attack surface.
+
 ### October 2026
 We now use ansible to setup and maintain the production VM.  
 See `invest/infrastructure/recreation_server/README.md`
 
-`recreation-server-3` is still online, but only serving invest clients on versions 3.15.0 - 3.18.0, see below.
+`recreation-server-3` ~~is still online~~, but only serving invest clients on versions 3.15.0 - 3.18.0, see below.
 If this process dies we may not want to restart it. We were supporting these older versions because in 3.19.0 
 we changed something about the data transfer interface, so we needed a compatible server dedicated to these older clients.
 At this point, if this server process fails, maybe we just tell people they need to update to a new client.
